@@ -1,0 +1,1133 @@
+{
+ "format": "vainqueur-ia-pack/1",
+ "marche": "CI",
+ "nom": "Côte d'Ivoire",
+ "devise": "XOF",
+ "decimales": 0,
+ "version": "CI-2026-11-17",
+ "date_effet": "2026-11-17",
+ "source": "Tarifs_Forever_CI_2026.pdf — Forever Living Products Côte d'Ivoire, mise à jour du 17 novembre 2026 (QG, dossier 06)",
+ "colonnes": {
+  "public": "PUBLIC — prix de vente conseillé",
+  "fbo": "FBO — Forever Business Owner",
+  "client_p": "CLIENT P. — client privilégié"
+ },
+ "produits": [
+  {
+   "ref": "815",
+   "nom": "PULPE D'ALOES",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 22000,
+    "fbo": 15009,
+    "client_p": 20384
+   },
+   "cc": 0.1,
+   "synonymes": []
+  },
+  {
+   "ref": "71",
+   "nom": "GARCINIA PLUS",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 26000,
+    "fbo": 18013,
+    "client_p": 24473
+   },
+   "cc": 0.12,
+   "synonymes": []
+  },
+  {
+   "ref": "834",
+   "nom": "ALOE BERRY NECTAR",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 22000,
+    "fbo": 15009,
+    "client_p": 20384
+   },
+   "cc": 0.1,
+   "synonymes": []
+  },
+  {
+   "ref": "289",
+   "nom": "FOREVER LEAN",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 36500,
+    "fbo": 25060,
+    "client_p": 34048
+   },
+   "cc": 0.167,
+   "synonymes": []
+  },
+  {
+   "ref": "877",
+   "nom": "COEUR D'ALOES",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 22000,
+    "fbo": 15009,
+    "client_p": 20384
+   },
+   "cc": 0.1,
+   "synonymes": []
+  },
+  {
+   "ref": "463",
+   "nom": "FOREVER THERM",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 25000,
+    "fbo": 17113,
+    "client_p": 23246
+   },
+   "cc": 0.114,
+   "synonymes": []
+  },
+  {
+   "ref": "896",
+   "nom": "FOREVER FREEDOM",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 32000,
+    "fbo": 21915,
+    "client_p": 29781
+   },
+   "cc": 0.146,
+   "synonymes": []
+  },
+  {
+   "ref": "470",
+   "nom": "LITE ULTRA 15 SERVING VANILLE",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 26500,
+    "fbo": 18317,
+    "client_p": 24867
+   },
+   "cc": 0.122,
+   "synonymes": []
+  },
+  {
+   "ref": "200",
+   "nom": "INFUSION FLEUR ALOES",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 15500,
+    "fbo": 10512,
+    "client_p": 14281
+   },
+   "cc": 0.07,
+   "synonymes": []
+  },
+  {
+   "ref": "471",
+   "nom": "LITE ULTRA 15 SERVING CHOCOLAT",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 26500,
+    "fbo": 18317,
+    "client_p": 24867
+   },
+   "cc": 0.122,
+   "synonymes": []
+  },
+  {
+   "ref": "716",
+   "nom": "PULPE D'ALOES 33 ML",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 7000,
+    "fbo": 4646,
+    "client_p": 6304
+   },
+   "cc": 0.03,
+   "synonymes": []
+  },
+  {
+   "ref": "520",
+   "nom": "FAST BREAK BAR",
+   "categorie": "Gestion du poids",
+   "prix": {
+    "public": 5000,
+    "fbo": 3152,
+    "client_p": 4267
+   },
+   "cc": 0.021,
+   "synonymes": []
+  },
+  {
+   "ref": "821",
+   "nom": "FOREVER FAB",
+   "categorie": "Buvables",
+   "prix": {
+    "public": 5000,
+    "fbo": 3271,
+    "client_p": 4446
+   },
+   "cc": 0.019,
+   "synonymes": []
+  },
+  {
+   "ref": "26",
+   "nom": "POLLEN FOREVER",
+   "categorie": "Produits de la ruche",
+   "prix": {
+    "public": 13000,
+    "fbo": 9003,
+    "client_p": 12229
+   },
+   "cc": 0.06,
+   "synonymes": []
+  },
+  {
+   "ref": "456",
+   "nom": "VITAL 5 – GEL",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 223000,
+    "fbo": 154434,
+    "client_p": 209802
+   },
+   "cc": 1.029,
+   "synonymes": []
+  },
+  {
+   "ref": "27",
+   "nom": "PROPOLIS FOREVER",
+   "categorie": "Produits de la ruche",
+   "prix": {
+    "public": 28500,
+    "fbo": 19514,
+    "client_p": 26502
+   },
+   "cc": 0.13,
+   "synonymes": []
+  },
+  {
+   "ref": "457",
+   "nom": "VITAL 5 – BERRY NECTAR",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 223000,
+    "fbo": 154434,
+    "client_p": 209802
+   },
+   "cc": 1.029,
+   "synonymes": []
+  },
+  {
+   "ref": "36",
+   "nom": "GELEE ROYALE FOREVER",
+   "categorie": "Produits de la ruche",
+   "prix": {
+    "public": 28500,
+    "fbo": 19514,
+    "client_p": 26502
+   },
+   "cc": 0.13,
+   "synonymes": []
+  },
+  {
+   "ref": "458",
+   "nom": "VITAL 5 – BITS N' PEACHES",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 223000,
+    "fbo": 154434,
+    "client_p": 209802
+   },
+   "cc": 1.029,
+   "synonymes": []
+  },
+  {
+   "ref": "207",
+   "nom": "FOREVER BEE HONEY NEW BOTTLE",
+   "categorie": "Produits de la ruche",
+   "prix": {
+    "public": 15500,
+    "fbo": 10512,
+    "client_p": 14281
+   },
+   "cc": 0.07,
+   "synonymes": []
+  },
+  {
+   "ref": "459",
+   "nom": "VITAL 5 – FREEDOM",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 262000,
+    "fbo": 181449,
+    "client_p": 246511
+   },
+   "cc": 1.209,
+   "synonymes": []
+  },
+  {
+   "ref": "528",
+   "nom": "BEGINNER 1&2 VANILLA",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 127000,
+    "fbo": 87952,
+    "client_p": 119479
+   },
+   "cc": 0.586,
+   "synonymes": []
+  },
+  {
+   "ref": "51",
+   "nom": "ALOE PROPOLIS CREME (TUBES)",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 16000,
+    "fbo": 11560,
+    "client_p": 15701
+   },
+   "cc": 0.077,
+   "synonymes": []
+  },
+  {
+   "ref": "547",
+   "nom": "CLEAN 9",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 104500,
+    "fbo": 72348,
+    "client_p": 98285
+   },
+   "cc": 0.482,
+   "synonymes": []
+  },
+  {
+   "ref": "61",
+   "nom": "GELEE ALOES",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 13000,
+    "fbo": 8854,
+    "client_p": 12028
+   },
+   "cc": 0.059,
+   "synonymes": []
+  },
+  {
+   "ref": "548",
+   "nom": "CLEAN 9",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 104500,
+    "fbo": 72348,
+    "client_p": 98285
+   },
+   "cc": 0.482,
+   "synonymes": []
+  },
+  {
+   "ref": "63",
+   "nom": "EMULSION VISAGE ALOES",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 13000,
+    "fbo": 8854,
+    "client_p": 12028
+   },
+   "cc": 0.059,
+   "synonymes": []
+  },
+  {
+   "ref": "634",
+   "nom": "START YOUR JOURNEY",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 325500,
+    "fbo": 224366,
+    "client_p": 305664
+   },
+   "cc": 2.0,
+   "synonymes": []
+  },
+  {
+   "ref": "64",
+   "nom": "EMULSION THERMOGENE ALOES",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 13000,
+    "fbo": 8854,
+    "client_p": 12028
+   },
+   "cc": 0.059,
+   "synonymes": []
+  },
+  {
+   "ref": "635",
+   "nom": "START YOUR JOURNEY BOOST",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 323000,
+    "fbo": 221935,
+    "client_p": 306385
+   },
+   "cc": 2.0,
+   "synonymes": []
+  },
+  {
+   "ref": "69",
+   "nom": "R3 FACTEUR ALOES",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 28500,
+    "fbo": 19514,
+    "client_p": 26502
+   },
+   "cc": 0.13,
+   "synonymes": []
+  },
+  {
+   "ref": "659",
+   "nom": "DX4",
+   "categorie": "Packs (combo)",
+   "prix": {
+    "public": 115500,
+    "fbo": 79990,
+    "client_p": 108678
+   },
+   "cc": 0.533,
+   "synonymes": []
+  },
+  {
+   "ref": "187",
+   "nom": "ALPHA E FACTOR",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 30000,
+    "fbo": 20109,
+    "client_p": 27320
+   },
+   "cc": 0.134,
+   "synonymes": []
+  },
+  {
+   "ref": "205",
+   "nom": "ALOE MSM GEL",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 20500,
+    "fbo": 13954,
+    "client_p": 18957
+   },
+   "cc": 0.093,
+   "synonymes": []
+  },
+  {
+   "ref": "37",
+   "nom": "NATURE-MIN",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 16000,
+    "fbo": 10816,
+    "client_p": 14682
+   },
+   "cc": 0.072,
+   "synonymes": []
+  },
+  {
+   "ref": "238",
+   "nom": "ALOE SCRUB",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 13500,
+    "fbo": 9307,
+    "client_p": 12638
+   },
+   "cc": 0.062,
+   "synonymes": []
+  },
+  {
+   "ref": "48",
+   "nom": "ABSORBENT C",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 15000,
+    "fbo": 10356,
+    "client_p": 14073
+   },
+   "cc": 0.069,
+   "synonymes": []
+  },
+  {
+   "ref": "554",
+   "nom": "INFINITE HYDRATING CLEANSER",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 24500,
+    "fbo": 16853,
+    "client_p": 22867
+   },
+   "cc": 0.112,
+   "synonymes": []
+  },
+  {
+   "ref": "65",
+   "nom": "AIL ET THYM",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 16000,
+    "fbo": 10816,
+    "client_p": 14675
+   },
+   "cc": 0.072,
+   "synonymes": []
+  },
+  {
+   "ref": "555",
+   "nom": "INFINITE FIRMING SERUM",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 38500,
+    "fbo": 26859,
+    "client_p": 36449
+   },
+   "cc": 0.179,
+   "synonymes": []
+  },
+  {
+   "ref": "68",
+   "nom": "FIELDS OF GREEN",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 11500,
+    "fbo": 7657,
+    "client_p": 10393
+   },
+   "cc": 0.051,
+   "synonymes": []
+  },
+  {
+   "ref": "556",
+   "nom": "INFINITE FIRMING COMPLEX",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 38500,
+    "fbo": 26807,
+    "client_p": 36375
+   },
+   "cc": 0.179,
+   "synonymes": []
+  },
+  {
+   "ref": "72",
+   "nom": "LYCIUM PLUS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 26000,
+    "fbo": 18013,
+    "client_p": 24473
+   },
+   "cc": 0.12,
+   "synonymes": []
+  },
+  {
+   "ref": "558",
+   "nom": "INFINITE RESTORING CREAM",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 43000,
+    "fbo": 29989,
+    "client_p": 40694
+   },
+   "cc": 0.2,
+   "synonymes": []
+  },
+  {
+   "ref": "188",
+   "nom": "B12 PLUS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 13500,
+    "fbo": 9307,
+    "client_p": 12638
+   },
+   "cc": 0.062,
+   "synonymes": []
+  },
+  {
+   "ref": "559",
+   "nom": "SMOOTHING EXFOLIATOR",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 16000,
+    "fbo": 10950,
+    "client_p": 14868
+   },
+   "cc": 0.073,
+   "synonymes": []
+  },
+  {
+   "ref": "206",
+   "nom": "FOREVER CALCIUM",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 21500,
+    "fbo": 14697,
+    "client_p": 19975
+   },
+   "cc": 0.098,
+   "synonymes": []
+  },
+  {
+   "ref": "560",
+   "nom": "BALANCING TONER",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 19000,
+    "fbo": 13062,
+    "client_p": 17730
+   },
+   "cc": 0.087,
+   "synonymes": []
+  },
+  {
+   "ref": "215",
+   "nom": "FOREVER MULTI-MACA",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 23500,
+    "fbo": 16057,
+    "client_p": 21811
+   },
+   "cc": 0.107,
+   "synonymes": []
+  },
+  {
+   "ref": "561",
+   "nom": "EYE CREME",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 16000,
+    "fbo": 10950,
+    "client_p": 14868
+   },
+   "cc": 0.073,
+   "synonymes": []
+  },
+  {
+   "ref": "264",
+   "nom": "FOREVER ACTIVE HA",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 29500,
+    "fbo": 20414,
+    "client_p": 27729
+   },
+   "cc": 0.136,
+   "synonymes": []
+  },
+  {
+   "ref": "612",
+   "nom": "ALOE ACTIVATOR",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 14000,
+    "fbo": 9605,
+    "client_p": 13054
+   },
+   "cc": 0.064,
+   "synonymes": []
+  },
+  {
+   "ref": "312",
+   "nom": "FOREVER CARDIOHEALTH",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 29000,
+    "fbo": 19960,
+    "client_p": 27112
+   },
+   "cc": 0.133,
+   "synonymes": []
+  },
+  {
+   "ref": "618",
+   "nom": "HYDRATING SERUM US",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 30500,
+    "fbo": 21016,
+    "client_p": 28547
+   },
+   "cc": 0.14,
+   "synonymes": []
+  },
+  {
+   "ref": "354",
+   "nom": "FOREVER KIDS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 13000,
+    "fbo": 9003,
+    "client_p": 12229
+   },
+   "cc": 0.06,
+   "synonymes": []
+  },
+  {
+   "ref": "645",
+   "nom": "PROTECT DAY LOTION",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 32000,
+    "fbo": 21908,
+    "client_p": 29736
+   },
+   "cc": 0.146,
+   "synonymes": []
+  },
+  {
+   "ref": "355",
+   "nom": "FOREVER IMMUBLEND",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 20500,
+    "fbo": 13954,
+    "client_p": 18957
+   },
+   "cc": 0.093,
+   "synonymes": []
+  },
+  {
+   "ref": "647",
+   "nom": "ALOE BODY LOTION",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 20000,
+    "fbo": 13664,
+    "client_p": 18548
+   },
+   "cc": 0.091,
+   "synonymes": []
+  },
+  {
+   "ref": "374",
+   "nom": "VITOLIZE MEN",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 26000,
+    "fbo": 18013,
+    "client_p": 24473
+   },
+   "cc": 0.12,
+   "synonymes": []
+  },
+  {
+   "ref": "651",
+   "nom": "DEEP MOISTURIZING CREAM",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 32000,
+    "fbo": 22213,
+    "client_p": 30145
+   },
+   "cc": 0.148,
+   "synonymes": []
+  },
+  {
+   "ref": "375",
+   "nom": "VITOLIZE WOMEN",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 27500,
+    "fbo": 19068,
+    "client_p": 25893
+   },
+   "cc": 0.127,
+   "synonymes": []
+  },
+  {
+   "ref": "653",
+   "nom": "REPLENISHING SKIN OIL",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 26500,
+    "fbo": 18161,
+    "client_p": 24644
+   },
+   "cc": 0.121,
+   "synonymes": []
+  },
+  {
+   "ref": "376",
+   "nom": "FOREVER ARCTIC SEA",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 26000,
+    "fbo": 18013,
+    "client_p": 24473
+   },
+   "cc": 0.12,
+   "synonymes": []
+  },
+  {
+   "ref": "686",
+   "nom": "FOREVER VITAMIN C",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 42500,
+    "fbo": 29714,
+    "client_p": 40329
+   },
+   "cc": 0.198,
+   "synonymes": []
+  },
+  {
+   "ref": "439",
+   "nom": "FOREVER DAILY",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 17500,
+    "fbo": 12006,
+    "client_p": 16310
+   },
+   "cc": 0.08,
+   "synonymes": []
+  },
+  {
+   "ref": "687",
+   "nom": "FOREVER BAKUCHIOL",
+   "categorie": "Soins de la peau",
+   "prix": {
+    "public": 42500,
+    "fbo": 29714,
+    "client_p": 40329
+   },
+   "cc": 0.198,
+   "synonymes": []
+  },
+  {
+   "ref": "464",
+   "nom": "FOREVER FIBER",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 25000,
+    "fbo": 17262,
+    "client_p": 23447
+   },
+   "cc": 0.115,
+   "synonymes": []
+  },
+  {
+   "ref": "504",
+   "nom": "FOREVER ARGI+STICK PACKS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 65500,
+    "fbo": 45474,
+    "client_p": 61695
+   },
+   "cc": 0.303,
+   "synonymes": []
+  },
+  {
+   "ref": "14",
+   "nom": "GELEE BAIN ALOES",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 16000,
+    "fbo": 10816,
+    "client_p": 14682
+   },
+   "cc": 0.072,
+   "synonymes": []
+  },
+  {
+   "ref": "551",
+   "nom": "FOREVER MOVE",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 55000,
+    "fbo": 37490,
+    "client_p": 50878
+   },
+   "cc": 0.25,
+   "synonymes": []
+  },
+  {
+   "ref": "22",
+   "nom": "ALOE LEVRES",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 3500,
+    "fbo": 2096,
+    "client_p": 2855
+   },
+   "cc": 0.014,
+   "synonymes": []
+  },
+  {
+   "ref": "566",
+   "nom": "FOREVER IMMUNE GUMMY",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 32000,
+    "fbo": 22213,
+    "client_p": 30145
+   },
+   "cc": 0.148,
+   "synonymes": []
+  },
+  {
+   "ref": "28",
+   "nom": "FOREVER BRIGHT ALOES",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 7000,
+    "fbo": 4654,
+    "client_p": 6319
+   },
+   "cc": 0.031,
+   "synonymes": []
+  },
+  {
+   "ref": "610",
+   "nom": "FOREVER ACTIVE PRO B",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 32000,
+    "fbo": 22072,
+    "client_p": 29974
+   },
+   "cc": 0.147,
+   "synonymes": []
+  },
+  {
+   "ref": "40",
+   "nom": "ALOE FIRST",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 17500,
+    "fbo": 11857,
+    "client_p": 16109
+   },
+   "cc": 0.079,
+   "synonymes": []
+  },
+  {
+   "ref": "621",
+   "nom": "FOREVER SUPERGREENS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 34000,
+    "fbo": 23112,
+    "client_p": 31409
+   },
+   "cc": 0.154,
+   "synonymes": []
+  },
+  {
+   "ref": "67",
+   "nom": "STICK DEODORANT ALOES",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 7000,
+    "fbo": 4594,
+    "client_p": 6245
+   },
+   "cc": 0.029,
+   "synonymes": []
+  },
+  {
+   "ref": "622",
+   "nom": "FOREVER FOCUS",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 72500,
+    "fbo": 50135,
+    "client_p": 68095
+   },
+   "cc": 0.334,
+   "synonymes": []
+  },
+  {
+   "ref": "284",
+   "nom": "AVOCADO SOAP",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 6500,
+    "fbo": 4468,
+    "client_p": 6066
+   },
+   "cc": 0.027,
+   "synonymes": []
+  },
+  {
+   "ref": "624",
+   "nom": "FOREVER IVISION",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 30500,
+    "fbo": 21016,
+    "client_p": 28547
+   },
+   "cc": 0.14,
+   "synonymes": []
+  },
+  {
+   "ref": "564",
+   "nom": "ALOE COOLING LOTION",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 13000,
+    "fbo": 9003,
+    "client_p": 12229
+   },
+   "cc": 0.06,
+   "synonymes": []
+  },
+  {
+   "ref": "654",
+   "nom": "DX4 INNERPACK",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 30500,
+    "fbo": 21038,
+    "client_p": 28547
+   },
+   "cc": 0.14,
+   "synonymes": []
+  },
+  {
+   "ref": "633",
+   "nom": "ALOE LIQUID SOAP",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 16500,
+    "fbo": 11255,
+    "client_p": 15284
+   },
+   "cc": 0.075,
+   "synonymes": []
+  },
+  {
+   "ref": "656",
+   "nom": "FOREVER PLANT PROTEIN POUCH",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 48500,
+    "fbo": 33475,
+    "client_p": 45429
+   },
+   "cc": 0.223,
+   "synonymes": []
+  },
+  {
+   "ref": "640",
+   "nom": "ALOE JOJOBA SHAMPOO",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 19000,
+    "fbo": 13062,
+    "client_p": 17730
+   },
+   "cc": 0.087,
+   "synonymes": []
+  },
+  {
+   "ref": "613",
+   "nom": "FOREVER MARINE COLLAGENE",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 69000,
+    "fbo": 48284,
+    "client_p": 65531
+   },
+   "cc": 0.327,
+   "synonymes": []
+  },
+  {
+   "ref": "641",
+   "nom": "ALOE JOJOBA CONDITIONER",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 20500,
+    "fbo": 13954,
+    "client_p": 18927
+   },
+   "cc": 0.093,
+   "synonymes": []
+  },
+  {
+   "ref": "676",
+   "nom": "FOREVER ALOE TURM",
+   "categorie": "Nutrition",
+   "prix": {
+    "public": 6000,
+    "fbo": 3903,
+    "client_p": 5301
+   },
+   "cc": 0.026,
+   "synonymes": []
+  },
+  {
+   "ref": "642",
+   "nom": "NOURISHING HAIR OIL",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 24000,
+    "fbo": 16660,
+    "client_p": 22607
+   },
+   "cc": 0.111,
+   "synonymes": []
+  },
+  {
+   "ref": "643",
+   "nom": "ALOFA WOMEN'S PERFUME",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 29000,
+    "fbo": 20109,
+    "client_p": 27298
+   },
+   "cc": 0.134,
+   "synonymes": []
+  },
+  {
+   "ref": "644",
+   "nom": "MALOSI MEN'S COLOGNE",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 29000,
+    "fbo": 20109,
+    "client_p": 27298
+   },
+   "cc": 0.134,
+   "synonymes": []
+  },
+  {
+   "ref": "646",
+   "nom": "ALOE BODY WASH",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 19500,
+    "fbo": 13508,
+    "client_p": 18332
+   },
+   "cc": 0.09,
+   "synonymes": []
+  },
+  {
+   "ref": "664",
+   "nom": "FOREVER BIO CELLULOSE MASK X3",
+   "categorie": "Soins personnels",
+   "prix": {
+    "public": 27500,
+    "fbo": 19061,
+    "client_p": 25863
+   },
+   "cc": 0.127,
+   "synonymes": []
+  }
+ ]
+}
