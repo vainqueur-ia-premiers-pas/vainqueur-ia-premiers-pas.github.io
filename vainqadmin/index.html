@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>window.API_ADMIN = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";</script>
+<meta name="theme-color" content="#0B3A26">
+<title>Vainqueur IA — Administration des abonnements</title>
+<style>
+:root{--v:#0B3A26;--v2:#0B5D3B;--or:#C9A227;--or2:#E8C65A;--f:#F6F4EC;--b:#D9D3BF;--t:#132A1C;--g:#44564A;--r:#A3261A}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--v);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header b{font-size:18px}header small{color:var(--or2);display:block;font-weight:600}header .sp{flex:1}
+header button{background:transparent;color:#fff;border:1px solid #ffffff55;min-height:36px;padding:0 12px;border-radius:10px;font:inherit;cursor:pointer}
+nav{display:flex;gap:6px;padding:10px 16px 0;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+nav button{background:#fff;border:1.5px solid var(--b);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:var(--g);cursor:pointer}
+nav button.on{background:var(--v);color:#fff;border-color:var(--v)}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 14px}
+.kpi{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:12px;cursor:pointer}.kpi b{display:block;font-size:26px;color:var(--v)}.kpi span{color:var(--g);font-size:14px}
+.kpi.alerte b{color:#9A6B00}.kpi.rouge b{color:var(--r)}.kpi.or{border-color:var(--or)}
+.barre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--b);border-radius:12px;background:#fff;min-height:44px;width:100%}
+textarea{min-height:140px}
+.barre input{flex:1 1 220px;width:auto}.barre select{width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--v);color:#fff;text-decoration:none}
+.btn.or{background:var(--or);color:#1a1300}.btn.wa{background:#1FA855}.btn.gris{background:#fff;color:var(--t);border:1.5px solid var(--b)}.btn.rouge{background:#fff;color:var(--r);border:1.5px solid #E7B4AE}
+.btn.petit{min-height:36px;padding:0 10px;font-size:14px}
+.liste{display:grid;gap:10px}
+.carte{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:12px 14px}
+.carte .l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.carte .nom{font-weight:800;font-size:17px}
+.carte .det{color:var(--g);font-size:14px;margin:4px 0 8px}.carte .act{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.e-actif{background:#E2F3E8;color:#0B5D3B}.e-bientot{background:#FFF3D1;color:#7A5600}.e-grace{background:#FFE5C2;color:#8A4B00}.e-expire,.e-non_paye{background:#FDE3DF;color:#8E2014}
+.e-a_activer{background:#E3ECFA;color:#1D4B8F}.e-suspendu{background:#EEE;color:#555}.e-revoque{background:#333;color:#fff}
+.vide{color:var(--g);text-align:center;padding:30px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0B3A2699}
+dialog .in{padding:18px}dialog h3{margin:0 0 10px;color:var(--v)}
+label.f{display:block;margin:10px 0}label.f span{display:block;font-weight:700;color:var(--g);font-size:14px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.msg{white-space:pre-wrap;background:#F2EFE3;border-radius:12px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
+.note{font-size:14px;color:var(--g)}.alerte{background:#FFF3D1;border:1px solid #F0D48A;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.erreur{background:#FDECEA;color:#7A1A12;border-radius:12px;padding:10px 12px;margin:8px 0;display:none}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #EEE9DA;text-align:left;vertical-align:top}th{background:#F2EFE3}
+#connexion{max-width:420px;margin:60px auto;background:#fff;border:1.5px solid var(--b);border-radius:18px;padding:22px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--v);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:20;max-width:90vw}
+.cache{display:none!important}
+</style></head><body>
+<header><div><b>Vainqueur IA</b><small>Administration des abonnements</small></div><div class="sp"></div>
+<button id="b-export" class="cache">Exporter (Excel)</button><button id="b-sortie" class="cache">Se déconnecter</button></header>
+
+<section id="connexion">
+  <h2 style="margin-top:0;color:var(--v)">Connexion administrateur</h2>
+  <label class="f"><span>Mot de passe</span><input id="mdp" type="password" autocomplete="current-password"></label>
+  <button class="btn" id="b-cnx" style="width:100%">Se connecter</button>
+  <div class="erreur" id="e-cnx"></div>
+  <p class="note">Espace réservé. Les tentatives sont limitées et enregistrées.</p>
+</section>
+
+<div id="app" class="cache">
+<nav><button data-v="tableau" class="on">Partenaires</button><button data-v="paiements">Paiements</button><button data-v="reglages">Réglages</button><button data-v="journal">Journal</button></nav>
+<main>
+  <section id="v-tableau">
+    <div id="avert-wave" class="alerte cache">Le numéro Wave n'est pas encore renseigné : les messages de relance afficheront « [numéro Wave] ». Allez dans <b>Réglages</b>.</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="barre">
+      <input id="recherche" placeholder="Rechercher un nom, un numéro, un manager…">
+      <select id="filtre"><option value="">Tous</option><option value="relancer">À relancer (fin proche ou délai de grâce)</option><option value="expire">Expirés ou non payés</option><option value="a_activer">Payés, accès à activer</option><option value="actif">Actifs</option><option value="suspendu">Suspendus ou révoqués</option></select>
+      <button class="btn or" id="b-nouveau">+ Nouveau partenaire</button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </section>
+  <section id="v-paiements" class="cache"><div class="kpis" id="kpis-pay"></div><div id="tab-pay"></div></section>
+  <section id="v-reglages" class="cache">
+    <div class="carte">
+      <div class="row">
+        <label class="f"><span>Prix de l'abonnement mensuel</span><input id="r-prix_mensuel" inputmode="numeric"></label>
+        <label class="f"><span>Devise</span><input id="r-devise"></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Numéro Wave qui reçoit les paiements</span><input id="r-numero_wave" placeholder="+225 07 …"></label>
+        <label class="f"><span>Numéro WhatsApp du support</span><input id="r-numero_support"></label>
+      </div>
+      <label class="f"><span>Adresse de l'application</span><input id="r-lien_app"></label>
+      <div class="row">
+        <label class="f"><span>Délai de grâce après l'échéance (jours)</span><input id="r-delai_grace_jours" inputmode="numeric"></label>
+        <label class="f"><span>Validité d'un code d'accès (jours)</span><input id="r-validite_code_jours" inputmode="numeric"></label>
+      </div>
+      <label class="f"><span>Verrouillage de l'application</span>
+        <select id="r-verrouillage"><option value="non">Non — période de transition : l'application reste ouverte, avec un rappel d'activation</option><option value="oui">Oui — l'application est fermée sans accès actif et payé</option></select></label>
+      <label class="f"><span>Message d'envoi de l'accès — variables : {prenom} {lien} {code} {date}</span><textarea id="r-modele_acces"></textarea></label>
+      <label class="f"><span>Message de relance — variables : {prenom} {date} {montant} {numero_wave}</span><textarea id="r-modele_relance"></textarea></label>
+      <label class="f"><span>Message de remerciement après paiement — variables : {prenom} {montant} {date}</span><textarea id="r-modele_merci"></textarea></label>
+      <div class="pied"><button class="btn" id="b-reglages">Enregistrer les réglages</button></div>
+    </div>
+    <div class="carte" style="margin-top:12px"><b>Grilles de prix réservées aux abonnés</b>
+      <p class="note">Importez le fichier de grille (pack JSON, ex. CI.json). Les prix FBO et client privilégié ne seront envoyés qu'aux partenaires dont l'abonnement est actif.</p>
+      <input type="file" id="f-pack" accept=".json,application/json"><div class="pied"><button class="btn gris" id="b-pack">Importer la grille</button></div></div>
+  </section>
+  <section id="v-journal" class="cache"><div id="tab-journal"></div></section>
+</main>
+</div>
+
+<dialog id="d"><div class="in" id="d-in"></div></dialog>
+<div id="toast"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ETATS = { actif: 'Actif', bientot: 'Fin dans moins de 7 jours', grace: 'Délai de grâce', expire: 'Expiré', non_paye: 'Non payé', a_activer: 'Payé, à activer', suspendu: 'Suspendu', revoque: 'Révoqué' };
+const PAYS = { CI: 'Côte d\'Ivoire', CD: 'RD Congo', CG: 'Congo' };
+let D = null, VUE = 'tableau';
+const dateFr = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const nb = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const telAff = t => { t = String(t); let m = t.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+225 ' + m.slice(1).join(' '); m = t.match(/^\+(24[23])(\d{2})(\d{3})(\d{4})$/); if (m) return '+' + m[1] + ' ' + m.slice(2).join(' '); return t; };
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3500); }
+const API = (window.API_ADMIN || '').replace(/\/$/, '');
+let JETON = null; try { JETON = sessionStorage.getItem('via-adm'); } catch (e) { }
+async function api(chemin, corps, methode) {
+  const o = { method: methode || (corps ? 'POST' : 'GET'), credentials: API ? 'omit' : 'same-origin', headers: { 'X-Vainqueur': 'admin' } };
+  if (JETON) o.headers.Authorization = 'Admin ' + JETON;
+  if (corps) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(corps); }
+  const r = await fetch(API + '/api/admin/' + chemin, o);
+  if (r.status === 401 && chemin !== 'connexion') { montrerConnexion(); throw new Error('Session terminée : reconnectez-vous'); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || 'Erreur'); if (j.jeton) { JETON = j.jeton; try { sessionStorage.setItem('via-adm', JETON); } catch (e) { } } return j;
+}
+function montrerConnexion() { JETON = null; try { sessionStorage.removeItem('via-adm'); } catch (e) { } $('#connexion').classList.remove('cache'); $('#app').classList.add('cache'); $('#b-sortie').classList.add('cache'); $('#b-export').classList.add('cache'); }
+async function charger() {
+  D = await api('tableau');
+  $('#connexion').classList.add('cache'); $('#app').classList.remove('cache'); $('#b-sortie').classList.remove('cache'); $('#b-export').classList.remove('cache');
+  afficher();
+}
+$('#b-cnx').onclick = async () => { try { $('#e-cnx').style.display = 'none'; await api('connexion', { motdepasse: $('#mdp').value }); $('#mdp').value = ''; await charger(); } catch (e) { $('#e-cnx').textContent = e.message; $('#e-cnx').style.display = 'block'; } };
+$('#mdp').onkeydown = e => { if (e.key === 'Enter') $('#b-cnx').click(); };
+$('#b-sortie').onclick = async () => { await api('deconnexion', {}).catch(() => { }); montrerConnexion(); };
+$('#b-export').onclick = async () => { try { const r = await fetch(API + '/api/admin/export.csv', { credentials: API ? 'omit' : 'same-origin', headers: JETON ? { Authorization: 'Admin ' + JETON } : {} }); if (!r.ok) throw new Error('Export impossible'); const u = URL.createObjectURL(await r.blob()), l = document.createElement('a'); l.href = u; l.download = 'partenaires-vainqueur-ia.csv'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); } catch (e) { toast(e.message); } };
+$$('nav button').forEach(b => b.onclick = () => { VUE = b.dataset.v; $$('nav button').forEach(x => x.classList.toggle('on', x === b)); ['tableau', 'paiements', 'reglages', 'journal'].forEach(v => $('#v-' + v).classList.toggle('cache', v !== VUE)); afficher(); });
+
+function afficher() {
+  if (!D) return;
+  if (VUE === 'tableau') return afficherTableau();
+  if (VUE === 'paiements') return afficherPaiements();
+  if (VUE === 'reglages') return afficherReglages();
+  if (VUE === 'journal') return afficherJournal();
+}
+function afficherTableau() {
+  const s = D.stats, r = D.reglages;
+  $('#avert-wave').classList.toggle('cache', !!r.numero_wave);
+  $('#kpis').innerHTML = [
+    ['', s.actifs, 'Abonnés actifs', 'actif'], ['alerte', s.bientot + s.grace, 'À relancer', 'relancer'], ['rouge', s.expires + s.non_payes, 'Expirés ou non payés', 'expire'],
+    ['', s.a_activer, 'Payés, accès à activer', 'a_activer'], ['or', nb(s.encaisse_mois) + ' ' + esc(r.devise), 'Encaissé ce mois (' + s.paiements_mois + ' paiements)', ''], ['', s.total, 'Partenaires au total', '']
+  ].map(k => `<div class="kpi ${k[0]}" data-f="${k[3]}"><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+  $$('#kpis .kpi').forEach(k => k.onclick = () => { $('#filtre').value = k.dataset.f; afficherListe(); });
+  afficherListe();
+}
+function filtrer(p) {
+  const f = $('#filtre').value, q = $('#recherche').value.toLowerCase().trim();
+  if (f === 'relancer' && !['bientot', 'grace'].includes(p.etat)) return false;
+  if (f === 'expire' && !['expire', 'non_paye'].includes(p.etat)) return false;
+  if (f === 'a_activer' && p.etat !== 'a_activer') return false;
+  if (f === 'actif' && !['actif', 'bientot'].includes(p.etat)) return false;
+  if (f === 'suspendu' && !['suspendu', 'revoque'].includes(p.etat)) return false;
+  if (q && ![p.prenom, p.nom, p.tel, p.manager, p.branche, p.fbo, p.id].join(' ').toLowerCase().includes(q.replace(/\s/g, '')) && ![p.prenom, p.nom, p.manager, p.branche].join(' ').toLowerCase().includes(q)) return false;
+  return true;
+}
+function afficherListe() {
+  const L = D.partenaires.filter(filtrer);
+  $('#liste').innerHTML = L.length ? L.map(p => `<div class="carte" data-id="${p.id}">
+    <div class="l1"><span class="nom">${esc(p.prenom)} ${esc(p.nom)}</span><span class="tag e-${p.etat}">${ETATS[p.etat]}</span></div>
+    <div class="det">${telAff(esc(p.tel))} · ${esc(PAYS[p.pays] || p.pays)}${p.manager ? ' · Manager : ' + esc(p.manager) : ''}${p.branche ? ' · ' + esc(p.branche) : ''}<br>
+    Payé jusqu'au <b>${dateFr(p.paye_jusquau)}</b> · ${p.appareil ? 'Téléphone lié le ' + dateFr(p.active_le) : (p.code_en_cours ? 'Code envoyé, pas encore activé' : 'Accès pas encore envoyé')}${p.derniere_utilisation ? ' · Vu le ' + dateFr(p.derniere_utilisation) : ''}</div>
+    <div class="act">
+      <button class="btn petit or" data-a="paiement">💰 Paiement Wave reçu</button>
+      ${p.statut !== 'revoque' ? `<button class="btn petit wa" data-a="code">📲 ${p.appareil ? 'Nouveau téléphone' : 'Envoyer l\'accès'}</button>` : ''}
+      ${['bientot', 'grace', 'expire', 'non_paye'].includes(p.etat) ? '<button class="btn petit gris" data-a="relance">🔔 Relancer</button>' : ''}
+      <button class="btn petit gris" data-a="plus">⋯ Plus</button>
+    </div></div>`).join('') : '<div class="vide">Aucun partenaire ici pour le moment.</div>';
+  $$('#liste [data-a]').forEach(b => b.onclick = () => action(b.closest('.carte').dataset.id, b.dataset.a));
+}
+$('#recherche').oninput = afficherListe; $('#filtre').onchange = afficherListe;
+
+// ----- Fenêtres -----
+function ouvrir(html, apres) { $('#d-in').innerHTML = html; $('#d').showModal(); $$('#d [data-fermer]').forEach(b => b.onclick = () => $('#d').close()); if (apres) apres(); }
+function erreurD(e) { const x = $('#d .erreur'); if (x) { x.textContent = e.message; x.style.display = 'block'; } else toast(e.message); }
+function fenetreWhatsApp(titre, m, note) {
+  ouvrir(`<h3>${esc(titre)}</h3>${note ? '<p class="note">' + note + '</p>' : ''}<div class="msg">${esc(m.texte)}</div>
+    <div class="pied"><button class="btn gris" id="w-copier">Copier le message</button><a class="btn wa" href="${esc(m.whatsapp)}" target="_blank" rel="noopener">Ouvrir WhatsApp et envoyer</a><button class="btn gris" data-fermer>Fermer</button></div>`,
+    () => { $('#w-copier').onclick = () => navigator.clipboard.writeText(m.texte).then(() => toast('Message copié')); });
+}
+function formPaiement(p) {
+  const r = D.reglages;
+  return `<div class="row"><label class="f"><span>Montant reçu (${esc(r.devise)})</span><input id="p-montant" inputmode="numeric" value="${esc(r.prix_mensuel)}"></label>
+    <label class="f"><span>Nombre de mois payés</span><select id="p-mois">${[1, 2, 3, 6, 12].map(n => `<option value="${n}">${n} mois</option>`).join('')}</select></label></div>
+    <div class="row"><label class="f"><span>Référence Wave (facultatif)</span><input id="p-ref" placeholder="Ex. T_ABC123"></label>
+    <label class="f"><span>Date du paiement</span><input id="p-date" type="date" value="${new Date().toISOString().slice(0, 10)}"></label></div>`;
+}
+function lirePaiement() { return { montant: +$('#p-montant').value.replace(/\D/g, ''), mois: +$('#p-mois').value, reference: $('#p-ref').value.trim(), paye_le: $('#p-date').value }; }
+function brancherMois() { const m = $('#p-mois'); if (m) m.onchange = () => { $('#p-montant').value = (+D.reglages.prix_mensuel) * (+m.value); }; }
+
+$('#b-nouveau').onclick = () => ouvrir(`<h3>Nouveau partenaire</h3>
+  <div class="row"><label class="f"><span>Prénom</span><input id="n-prenom"></label><label class="f"><span>Nom</span><input id="n-nom"></label></div>
+  <div class="row"><label class="f"><span>Numéro WhatsApp</span><input id="n-tel" inputmode="tel" placeholder="07 09 69 19 19"></label>
+  <label class="f"><span>Pays</span><select id="n-pays"><option value="CI">Côte d'Ivoire (+225)</option><option value="CD">RD Congo (+243)</option><option value="CG">Congo (+242)</option></select></label></div>
+  <div class="row"><label class="f"><span>Manager</span><input id="n-manager"></label><label class="f"><span>Branche</span><input id="n-branche"></label><label class="f"><span>N° FBO (facultatif)</span><input id="n-fbo"></label></div>
+  <label class="f" style="display:flex;gap:8px;align-items:center"><input id="n-paye" type="checkbox" style="width:auto;min-height:auto" checked> <b>Le paiement Wave est déjà reçu</b></label>
+  <div id="n-pay">${formPaiement()}</div>
+  <div class="erreur"></div>
+  <div class="pied"><button class="btn gris" data-fermer>Annuler</button><button class="btn" id="n-ok">Enregistrer et préparer l'accès</button></div>`, () => {
+  brancherMois(); $('#n-paye').onchange = () => $('#n-pay').classList.toggle('cache', !$('#n-paye').checked);
+  $('#n-ok').onclick = async () => {
+    try {
+      const x = { prenom: $('#n-prenom').value.trim(), nom: $('#n-nom').value.trim(), tel: $('#n-tel').value, pays: $('#n-pays').value, manager: $('#n-manager').value.trim(), branche: $('#n-branche').value.trim(), fbo: $('#n-fbo').value.trim() };
+      if ($('#n-paye').checked) x.paiement = lirePaiement();
+      const r = await api('partenaires', x); await charger();
+      fenetreWhatsApp('Accès prêt pour ' + r.partenaire.prenom, r.message, x.paiement ? 'Le partenaire est enregistré. Envoyez-lui maintenant son accès personnel :' : '⚠️ Aucun paiement enregistré : il pourra activer son accès, mais l\'application lui demandera de payer. Vous pouvez attendre son paiement Wave avant d\'envoyer ce message.');
+    } catch (e) { erreurD(e); }
+  };
+});
+
+async function action(id, a) {
+  const p = D.partenaires.find(x => x.id === id);
+  try {
+    if (a === 'paiement') return ouvrir(`<h3>Paiement Wave reçu — ${esc(p.prenom)} ${esc(p.nom)}</h3><p class="note">Vérifiez d'abord dans votre application Wave que l'argent est bien arrivé. Payé actuellement jusqu'au <b>${dateFr(p.paye_jusquau)}</b>.</p>${formPaiement(p)}<div class="erreur"></div>
+      <div class="pied"><button class="btn gris" data-fermer>Annuler</button><button class="btn or" id="p-ok">Enregistrer le paiement</button></div>`, () => {
+      brancherMois();
+      $('#p-ok').onclick = async () => {
+        try {
+          const r = await api('partenaires/' + id + '/paiement', lirePaiement()); await charger();
+          if (!r.partenaire.appareil && !r.partenaire.code_en_cours) { const c = await api('partenaires/' + id + '/code', {}); fenetreWhatsApp('Paiement enregistré — envoyer l\'accès', c.message, 'Abonnement actif jusqu\'au ' + dateFr(r.partenaire.paye_jusquau) + '. Ce partenaire n\'a pas encore son accès : envoyez-le maintenant.'); }
+          else fenetreWhatsApp('Paiement enregistré', r.merci, 'Abonnement prolongé jusqu\'au ' + dateFr(r.partenaire.paye_jusquau) + '. Vous pouvez envoyer un message de remerciement :');
+        } catch (e) { erreurD(e); }
+      };
+    });
+    if (a === 'code') {
+      if (p.appareil && !confirm('Un nouveau code va couper l\'accès du téléphone actuel de ' + p.prenom + ' immédiatement. Continuer ?')) return;
+      const r = await api('partenaires/' + id + '/code', {}); await charger();
+      return fenetreWhatsApp('Accès de ' + p.prenom, r.message, 'Code personnel, utilisable une seule fois, avec le numéro ' + telAff(p.tel) + '.');
+    }
+    if (a === 'relance') { const r = await api('partenaires/' + id + '/relance', {}); return fenetreWhatsApp('Relance de ' + p.prenom, r); }
+    if (a === 'plus') {
+      const pays = await api('partenaires/' + id + '/paiements');
+      return ouvrir(`<h3>${esc(p.prenom)} ${esc(p.nom)}</h3>
+        <div class="row"><label class="f"><span>Prénom</span><input id="m-prenom" value="${esc(p.prenom)}"></label><label class="f"><span>Nom</span><input id="m-nom" value="${esc(p.nom)}"></label></div>
+        <div class="row"><label class="f"><span>WhatsApp</span><input id="m-tel" value="${esc(p.tel)}"></label><label class="f"><span>Manager</span><input id="m-manager" value="${esc(p.manager)}"></label><label class="f"><span>Branche</span><input id="m-branche" value="${esc(p.branche)}"></label></div>
+        <label class="f"><span>Notes</span><input id="m-notes" value="${esc(p.notes)}"></label>
+        <p class="note">Identifiant ${esc(p.id)} · créé le ${dateFr(p.cree_le)} · changements de téléphone : ${p.changements_appareil}</p>
+        <h4 style="margin:12px 0 6px">Paiements</h4>
+        ${pays.length ? '<table><tr><th>Date</th><th>Montant</th><th>Période</th><th>Réf.</th></tr>' + pays.map(y => `<tr${y.annule ? ' style="text-decoration:line-through;color:#999"' : ''}><td>${dateFr(y.paye_le)}</td><td>${nb(y.montant)}</td><td>${dateFr(y.du)} → ${dateFr(y.au)}</td><td>${esc(y.reference)}</td></tr>`).join('') + '</table>' : '<p class="note">Aucun paiement.</p>'}
+        <div class="erreur"></div>
+        <div class="pied">
+          ${p.statut === 'suspendu' ? '<button class="btn gris" id="m-reac">Réactiver</button>' : (p.statut !== 'revoque' ? '<button class="btn gris" id="m-susp">Suspendre</button>' : '<button class="btn gris" id="m-reac">Réactiver</button>')}
+          ${p.statut !== 'revoque' ? '<button class="btn rouge" id="m-rev">Révoquer l\'accès</button>' : ''}
+          ${pays.some(y => !y.annule) ? '<button class="btn rouge" id="m-annul">Annuler le dernier paiement</button>' : ''}
+          <button class="btn gris" data-fermer>Fermer</button><button class="btn" id="m-ok">Enregistrer</button></div>`, () => {
+        const go = async (ch, corps, ok) => { try { await api(ch, corps || {}); await charger(); $('#d').close(); toast(ok); } catch (e) { erreurD(e); } };
+        $('#m-ok').onclick = () => go('partenaires/' + id + '/modifier', { prenom: $('#m-prenom').value.trim(), nom: $('#m-nom').value.trim(), tel: $('#m-tel').value, manager: $('#m-manager').value.trim(), branche: $('#m-branche').value.trim(), notes: $('#m-notes').value.trim() }, 'Modifications enregistrées');
+        const s = $('#m-susp'); if (s) s.onclick = () => confirm('Suspendre l\'accès de ' + p.prenom + ' ? Il pourra être réactivé.') && go('partenaires/' + id + '/suspendre', {}, 'Accès suspendu');
+        const ra = $('#m-reac'); if (ra) ra.onclick = () => go('partenaires/' + id + '/reactiver', {}, 'Accès réactivé');
+        const rv = $('#m-rev'); if (rv) rv.onclick = () => confirm('Révoquer définitivement l\'accès de ' + p.prenom + ' ? Son téléphone sera coupé tout de suite.') && go('partenaires/' + id + '/revoquer', {}, 'Accès révoqué');
+        const an = $('#m-annul'); if (an) an.onclick = () => { const y = pays.find(y => !y.annule); confirm('Annuler le paiement de ' + nb(y.montant) + ' du ' + dateFr(y.paye_le) + ' (erreur de saisie) ?') && go('paiements/' + y.id + '/annuler', {}, 'Paiement annulé'); };
+      });
+    }
+  } catch (e) { toast(e.message); }
+}
+
+async function afficherPaiements() {
+  const L = await api('paiements'), parMois = {};
+  L.filter(y => !y.annule).forEach(y => { const k = new Date(y.paye_le).toISOString().slice(0, 7); parMois[k] = (parMois[k] || 0) + y.montant; });
+  $('#kpis-pay').innerHTML = Object.keys(parMois).sort().reverse().slice(0, 6).map(k => `<div class="kpi or"><b>${nb(parMois[k])}</b><span>${new Date(k + '-01').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span></div>`).join('') || '';
+  $('#tab-pay').innerHTML = L.length ? '<table><tr><th>Date</th><th>Partenaire</th><th>Montant</th><th>Mois</th><th>Période</th><th>Réf. Wave</th></tr>' + L.map(y => `<tr${y.annule ? ' style="text-decoration:line-through;color:#999"' : ''}><td>${dateFr(y.paye_le)}</td><td>${esc(y.prenom)} ${esc(y.nom)}<br><span class="note">${telAff(esc(y.tel))}</span></td><td>${nb(y.montant)} ${esc(D.reglages.devise)}</td><td>${y.mois}</td><td>${dateFr(y.du)} → ${dateFr(y.au)}</td><td>${esc(y.reference)}</td></tr>`).join('') + '</table>' : '<div class="vide">Aucun paiement enregistré.</div>';
+}
+function afficherReglages() { Object.keys(D.reglages).forEach(k => { const e = $('#r-' + k); if (e) e.value = D.reglages[k]; }); }
+$('#b-reglages').onclick = async () => {
+  try { const x = {}; Object.keys(D.reglages).forEach(k => { const e = $('#r-' + k); if (e) x[k] = e.value.trim(); }); if (x.prix_mensuel) x.prix_mensuel = x.prix_mensuel.replace(/\D/g, '');
+    if (x.verrouillage === 'oui' && D.reglages.verrouillage !== 'oui' && !confirm('Verrouiller l\'application ? Les partenaires sans accès actif et payé ne pourront plus l\'ouvrir.')) return;
+    await api('reglages', x); await charger(); toast('Réglages enregistrés'); } catch (e) { toast(e.message); }
+};
+$('#b-pack').onclick = async () => { const f = $('#f-pack').files[0]; if (!f) return toast('Choisissez d\'abord le fichier'); try { const r = await api('pack', JSON.parse(await f.text())); toast('Grille ' + r.marche + ' importée : ' + r.produits + ' produits'); } catch (e) { toast(e.message.includes('JSON') ? 'Fichier illisible' : e.message); } };
+const JTXT = { partenaire_cree: 'Partenaire ajouté', paiement_enregistre: 'Paiement enregistré', paiement_annule: 'Paiement annulé', code_envoye: 'Nouveau code préparé', appareil_coupe: 'Ancien téléphone coupé', acces_active: 'Accès activé sur un téléphone', activation_refusee: 'Activation refusée', session_ouverte: 'Ouverture de l\'application', session_refusee: 'Ouverture refusée', relance: 'Relance préparée', suspendu: 'Accès suspendu', reactive: 'Accès réactivé', revoque: 'Accès révoqué', modifie: 'Fiche modifiée', admin_connexion: 'Connexion administrateur', admin_refuse: 'Mot de passe administrateur refusé', admin_bloque: 'Administration bloquée (trop d\'essais)', reglages_modifies: 'Réglages modifiés', pack_importe: 'Grille importée' };
+async function afficherJournal() {
+  const L = await api('journal'), noms = Object.fromEntries(D.partenaires.map(p => [p.id, p.prenom + ' ' + p.nom]));
+  $('#tab-journal').innerHTML = '<table><tr><th>Quand</th><th>Événement</th><th>Partenaire</th><th>Détail</th></tr>' + L.filter(j => j.type !== 'session_ouverte').map(j => `<tr><td>${new Date(j.t).toLocaleString('fr-FR')}</td><td>${esc(JTXT[j.type] || j.type)}</td><td>${esc(noms[j.partenaire_id] || '')}</td><td>${esc(j.detail)}</td></tr>`).join('') + '</table>';
+}
+charger().catch(() => montrerConnexion());
+}
+</script></body></html>
