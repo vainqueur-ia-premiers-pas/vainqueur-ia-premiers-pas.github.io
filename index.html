@@ -1335,7 +1335,7 @@ module.exports = QRCode;
 return module.exports;})();
 var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){var q=new QRCode(-1,EC[level||'M']);q.addData(text);q.make();return q;};})();</script>
 
-<script>window.API_ABO = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";(function(){var m=location.hash.match(/^#acces=([^&]+)/);if(m){window.__VIA_CODE_ACCES=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search+'#/');}catch(e){location.hash='#/';}}})();</script>
+<script>window.API_ABO = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";(function(){var m=location.hash.match(/^#acces=([^&]+)/);if(m){window.__VIA_CODE_ACCES=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}})();</script>
 <script>
 /* VAINQUEUR IA — DÉBUTANT V1 (version candidate du 15/12/2026). Sans serveur, sans IA connectée, sans compte.
    Toutes les données restent sur l'appareil (clé séparée de START). */
@@ -2786,7 +2786,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   chargerPacksServeur();
   window.addEventListener('hashchange', route);
   route();
-  window.__VIA = { setPack: function (c, j) { var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return; PACKS_SERVEUR[c] = j; SYN = null; route(); }, AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
+  window.__VIA = { setPack: function (c, j) { var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return; PACKS_SERVEUR[c] = j; SYN = null; if (c === marche().code && /grille|script|studio/.test(location.hash)) route(); }, AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
 })();
 </script>
 <script>
