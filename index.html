@@ -1335,7 +1335,7 @@ module.exports = QRCode;
 return module.exports;})();
 var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){var q=new QRCode(-1,EC[level||'M']);q.addData(text);q.make();return q;};})();</script>
 
-<script>window.API_ABO = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";(function(){var m=location.hash.match(/^#acces=([^&]+)/);if(m){window.__VIA_CODE_ACCES=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}})();</script>
+<script>window.API_ABO = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";(function(){if(window.API_ABO){var v=document.createElement('div');v.id='via-voile';v.setAttribute('aria-busy','true');v.style.cssText='position:fixed;inset:0;z-index:10000;background:#F6F4EC;display:flex;align-items:center;justify-content:center;flex-direction:column;font:18px system-ui,Arial,sans-serif;color:#0B3A26';v.innerHTML='<b style="font-size:22px">Vainqueur IA</b><span style="margin-top:8px;color:#44564A">Vérification de votre accès…</span>';document.body.appendChild(v);setTimeout(function(){var x=document.getElementById('via-voile');if(x)x.remove();},6000);}var m=location.hash.match(/^#acces=([^&]+)/);if(m){window.__VIA_CODE_ACCES=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}})();</script>
 <script>
 /* VAINQUEUR IA — DÉBUTANT V1 (version candidate du 15/12/2026). Sans serveur, sans IA connectée, sans compte.
    Toutes les données restent sur l'appareil (clé séparée de START). */
@@ -1591,7 +1591,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       gen: function (v, i) {
         var n = v.nom || '[prénom]';
         var intro = { ami: ['Bonjour ' + n + ' 😊 Ça fait un moment ! J\'espère que tu vas bien, ainsi que toute la famille.', 'Coucou ' + n + ' ! Je pensais à toi aujourd\'hui. Comment vas-tu ?'], collegue: ['Bonjour ' + n + ' 😊 J\'espère que vous allez bien depuis notre époque au bureau !', 'Bonjour ' + n + ', c\'est ' + prenom() + '. Je repensais à nos années de travail ensemble. Comment allez-vous ?'], voisin: ['Bonjour ' + n + ' 😊 J\'espère que vous allez bien, et toute la maison aussi.', 'Bonsoir ' + n + ' ! Ça me fait plaisir de vous écrire. Comment va la famille ?'], client: ['Bonjour ' + n + ' 😊 Merci encore pour votre confiance. J\'espère que tout se passe bien pour vous.', 'Bonjour ' + n + ', c\'est ' + prenom() + '. Je prends de vos nouvelles : tout va bien ?'] }[v.lien || 'ami'];
-        var corps = { produits: 'Je ne sais pas si tu le savais, mais je partage maintenant des produits de bien-être à l\'aloe vera que j\'utilise moi-même. Si un jour ça t\'intéresse, je serai contente de t\'en parler, sans engagement.', affaire: 'Depuis quelque temps, je développe une activité complémentaire qui me plaît beaucoup. Je ne sais pas si c\'est pour toi, mais si tu es curieux(se), je peux t\'expliquer en 10 minutes, sans engagement.', formation: 'J\'apprends en ce moment à utiliser l\'intelligence artificielle pour mon activité, avec un groupe de formation. Si ça t\'intéresse d\'apprendre aussi, je peux t\'en parler.' }[v.sujet || 'produits'];
+        var corps = { produits: 'Je ne sais pas si tu le savais, mais je partage maintenant des produits de bien-être à l\'aloe vera que j\'utilise moi-même. Si un jour ça t\'intéresse, je serai content(e) de t\'en parler, sans engagement.', affaire: 'Depuis quelque temps, je développe une activité complémentaire qui me plaît beaucoup. Je ne sais pas si c\'est pour toi, mais si tu es curieux(se), je peux t\'expliquer en 10 minutes, sans engagement.', formation: 'J\'apprends en ce moment à utiliser l\'intelligence artificielle pour mon activité, avec un groupe de formation. Si ça t\'intéresse d\'apprendre aussi, je peux t\'en parler.' }[v.sujet || 'produits'];
         if (v.lien === 'collegue' || v.lien === 'voisin' || v.lien === 'client') corps = corps.replace(/tu le savais/g, 'vous le saviez').replace(/t'intéresse/g, 'vous intéresse').replace(/t'en parler/g, 'vous en parler').replace(/t'expliquer/g, 'vous expliquer').replace(/si c'est pour toi/g, 'si c\'est pour vous').replace(/tu es curieux\(se\)/g, 'vous êtes curieux(se)');
         return intro[i % intro.length] + '\n\n' + corps + '\n\nEn tout cas, je suis content(e) d\'avoir de tes nouvelles 🙏'.replace(/de tes/, (v.lien && v.lien !== 'ami') ? 'de vos' : 'de tes');
       }, variantes: 2,
@@ -2786,14 +2786,16 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   chargerPacksServeur();
   window.addEventListener('hashchange', route);
   route();
-  window.__VIA = { setPack: function (c, j) { var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return; PACKS_SERVEUR[c] = j; SYN = null; if (c === marche().code && /grille|script|studio/.test(location.hash)) route(); }, AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
+  window.__VIA = { prefill: function (prenom, ind, tel) { if (S.profil.tel) return; S.profil.pays = ind || S.profil.pays; S.profil.tel = tel || ''; var r = monNumero(); if (r.ok) S.profil.e164 = '+' + r.intl; save(); if (!S.profil.vu) route(); }, setPack: function (c, j) { var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return; PACKS_SERVEUR[c] = j; SYN = null; if (c === marche().code && /grille|script|studio/.test(location.hash)) route(); }, AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
 })();
 </script>
 <script>
 /* Vainqueur IA — Accès personnel et abonnement (V1.5). S'appuie sur le serveur des abonnements (API_ABO). */
 (function () {
   var API = window.API_ABO || '';
-  if (!API || !window.fetch || !window.crypto || !crypto.subtle || !window.indexedDB) return;
+  function finAttente() { var v = document.getElementById('via-voile'); if (v) v.remove(); }
+  window.__VIA_FIN_ATTENTE = finAttente;
+  if (!API || !window.fetch || !window.crypto || !crypto.subtle || !window.indexedDB) { finAttente(); return; }
   var HORS_LIGNE_MAX = 3 * 864e5; // 3 jours sans réseau acceptés après la dernière ouverture réussie
   var codeLien = window.__VIA_CODE_ACCES || '';
 
@@ -2830,11 +2832,13 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     '#via-bandeau button{background:#E8C65A;color:#1a1300;border:0;border-radius:10px;font:inherit;font-weight:800;padding:8px 10px;cursor:pointer;white-space:nowrap}#via-bandeau .x{background:transparent;color:#fff;padding:4px 8px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function ecran(html) {
+    finAttente();
     var e = document.getElementById('via-acces'); if (!e) { e = document.createElement('div'); e.id = 'via-acces'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); document.body.appendChild(e); }
     e.innerHTML = '<header>Vainqueur IA<small>Mon accès personnel</small></header><main>' + html + '</main>'; return e;
   }
   function fermerEcran() { var e = document.getElementById('via-acces'); if (e) e.remove(); }
   function bandeau(txt, bouton, action) {
+    finAttente();
     var e = document.getElementById('via-bandeau'); if (e) e.remove();
     e = document.createElement('div'); e.id = 'via-bandeau';
     e.innerHTML = '<span style="flex:1">' + txt + '</span>' + (bouton ? '<button id="via-bd-go">' + bouton + '</button>' : '') + '<button class="x" aria-label="Fermer">✕</button>';
@@ -2858,7 +2862,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     e.querySelector('#va-pays').value = paysDef;
     var pt = e.querySelector('#va-plus-tard'); if (pt) pt.onclick = function () { fermerEcran(); bandeauActivation(); };
     e.querySelector('#va-go').onclick = function () {
-      var btn = this, m = e.querySelector('#va-m'), code = e.querySelector('#va-code').value, tel = e.querySelector('#va-tel').value.replace(/[^\d+]/g, ''), ind = e.querySelector('#va-pays').value;
+      var btn = this, m = e.querySelector('#va-m'), code = e.querySelector('#va-code').value, tel = e.querySelector('#va-tel').value.replace(/[^\d+]/g, ''), ind = e.querySelector('#va-pays').value, telSaisi = e.querySelector('#va-tel').value.trim();
       if (!code.trim() || tel.length < 8) { m.className = 'm err'; m.textContent = 'Saisissez votre code et votre numéro WhatsApp.'; return; }
       if (tel.charAt(0) !== '+') { if (ind === '243') tel = tel.replace(/^0/, ''); tel = '+' + ind + tel; }
       btn.disabled = true; btn.textContent = 'Connexion…';
@@ -2866,7 +2870,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
         return crypto.subtle.exportKey('jwk', kp.publicKey).then(function (jwk) {
           return appel('/api/activer', { code: code, tel: tel, clePublique: { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y } }).then(function (r) {
             if (r._status !== 200) throw new Error(r.erreur || 'Activation impossible');
-            return idb('put', { id: r.id, privee: kp.privateKey }).then(function () { codeLien = ''; m.className = 'm ok'; m.textContent = 'Bienvenue ' + (r.prenom || '') + ' ! Votre accès est activé sur ce téléphone.'; setTimeout(ouvrirSession, 900); });
+            return idb('put', { id: r.id, privee: kp.privateKey }).then(function () { codeLien = ''; try { if (window.__VIA && window.__VIA.prefill) window.__VIA.prefill(r.prenom || '', ind, telSaisi); } catch (e) { } m.className = 'm ok'; m.textContent = 'Bienvenue ' + (r.prenom || '') + ' ! Votre accès est activé sur ce téléphone.'; setTimeout(ouvrirSession, 900); });
           });
         });
       }).catch(function (err) { m.className = 'm err'; m.textContent = err.message || 'Activation impossible. Vérifiez votre connexion internet.'; btn.disabled = false; btn.textContent = 'Me connecter'; });
@@ -2914,7 +2918,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
         });
       }).then(function (r) {
         if (r._status === 200) {
-          JETON = r.jeton; ecrire('derniere', { t: Date.now(), paye_jusquau: r.paye_jusquau, prenom: r.prenom }); fermerEcran();
+          JETON = r.jeton; ecrire('derniere', { t: Date.now(), paye_jusquau: r.paye_jusquau, prenom: r.prenom }); fermerEcran(); finAttente();
           var bd = document.getElementById('via-bandeau'); if (bd) bd.remove();
           chargerGrilles();
           if (r.en_grace) bandeau('Votre abonnement a pris fin le ' + dateFr(r.paye_jusquau) + '. Renouvelez-le pour ne pas être coupé.', 'Renouveler', function () { document.getElementById('via-bandeau').remove(); ecranAbonnement(r); });
@@ -2928,7 +2932,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       });
     }).catch(function () {
       // Pas de réseau : on laisse travailler quelques jours après la dernière ouverture réussie
-      var d = lire('derniere');
+      var d = lire('derniere'); finAttente();
       if (codeLien) return ecranActivation('Pas de connexion internet : l\'activation demande internet. Réessayez quand vous êtes connecté.');
       if (bloquant() && !(d && Date.now() - d.t < HORS_LIGNE_MAX)) ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Connexion nécessaire</h2><p>Connectez-vous à internet pour vérifier votre accès, puis réessayez.</p><button class="b" id="va-re">Réessayer</button></section>').querySelector('#va-re').onclick = ouvrirSession;
     });
