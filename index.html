@@ -1335,6 +1335,7 @@ module.exports = QRCode;
 return module.exports;})();
 var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){var q=new QRCode(-1,EC[level||'M']);q.addData(text);q.make();return q;};})();</script>
 
+<script>window.API_ABO = "https://vainqueur-ia-abonnements.a-z-gbaguidi.workers.dev";(function(){var m=location.hash.match(/^#acces=([^&]+)/);if(m){window.__VIA_CODE_ACCES=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search+'#/');}catch(e){location.hash='#/';}}})();</script>
 <script>
 /* VAINQUEUR IA — DÉBUTANT V1 (version candidate du 15/12/2026). Sans serveur, sans IA connectée, sans compte.
    Toutes les données restent sur l'appareil (clé séparée de START). */
@@ -1447,7 +1448,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   var KEY = 'vainqueur-ia-debutant-v1';
-  var VERSION = 'V1.4 — version candidate du 15/12/2026';
+  var VERSION = 'V1.5 — accès personnel et abonnement, 17/12/2026';
   var SUPPORT = '2250709691919';
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -1924,100 +1925,100 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   // ---------- Grille tarifaire Côte d'Ivoire (source : Tarifs_Forever_CI_2026, mise à jour du 17/11/2026) ----------
   var GRILLE_DATE = '17/11/2026'; function dateGrille() { var p = pack(); return p ? dateFr(p.date_effet) : '—'; }
   var GRILLE = [
-    // code, nom, catégorie, prix public (client), prix FBO, prix client privilégié (Novus), CC — 93 produits
-    ["815", "PULPE D'ALOES", "Buvables", 22000, 15009, 20384, 0.1],
-    ["71", "GARCINIA PLUS", "Gestion du poids", 26000, 18013, 24473, 0.12],
-    ["834", "ALOE BERRY NECTAR", "Buvables", 22000, 15009, 20384, 0.1],
-    ["289", "FOREVER LEAN", "Gestion du poids", 36500, 25060, 34048, 0.167],
-    ["877", "COEUR D'ALOES", "Buvables", 22000, 15009, 20384, 0.1],
-    ["463", "FOREVER THERM", "Gestion du poids", 25000, 17113, 23246, 0.114],
-    ["896", "FOREVER FREEDOM", "Buvables", 32000, 21915, 29781, 0.146],
-    ["470", "LITE ULTRA 15 SERVING VANILLE", "Gestion du poids", 26500, 18317, 24867, 0.122],
-    ["200", "INFUSION FLEUR ALOES", "Buvables", 15500, 10512, 14281, 0.07],
-    ["471", "LITE ULTRA 15 SERVING CHOCOLAT", "Gestion du poids", 26500, 18317, 24867, 0.122],
-    ["716", "PULPE D'ALOES 33 ML", "Buvables", 7000, 4646, 6304, 0.03],
-    ["520", "FAST BREAK BAR", "Gestion du poids", 5000, 3152, 4267, 0.021],
-    ["821", "FOREVER FAB", "Buvables", 5000, 3271, 4446, 0.019],
-    ["26", "POLLEN FOREVER", "Produits de la ruche", 13000, 9003, 12229, 0.06],
-    ["456", "VITAL 5 – GEL", "Packs (combo)", 223000, 154434, 209802, 1.029],
-    ["27", "PROPOLIS FOREVER", "Produits de la ruche", 28500, 19514, 26502, 0.13],
-    ["457", "VITAL 5 – BERRY NECTAR", "Packs (combo)", 223000, 154434, 209802, 1.029],
-    ["36", "GELEE ROYALE FOREVER", "Produits de la ruche", 28500, 19514, 26502, 0.13],
-    ["458", "VITAL 5 – BITS N' PEACHES", "Packs (combo)", 223000, 154434, 209802, 1.029],
-    ["207", "FOREVER BEE HONEY NEW BOTTLE", "Produits de la ruche", 15500, 10512, 14281, 0.07],
-    ["459", "VITAL 5 – FREEDOM", "Packs (combo)", 262000, 181449, 246511, 1.209],
-    ["528", "BEGINNER 1&2 VANILLA", "Packs (combo)", 127000, 87952, 119479, 0.586],
-    ["51", "ALOE PROPOLIS CREME (TUBES)", "Soins de la peau", 16000, 11560, 15701, 0.077],
-    ["547", "CLEAN 9", "Packs (combo)", 104500, 72348, 98285, 0.482],
-    ["61", "GELEE ALOES", "Soins de la peau", 13000, 8854, 12028, 0.059],
-    ["548", "CLEAN 9", "Packs (combo)", 104500, 72348, 98285, 0.482],
-    ["63", "EMULSION VISAGE ALOES", "Soins de la peau", 13000, 8854, 12028, 0.059],
-    ["634", "START YOUR JOURNEY", "Packs (combo)", 325500, 224366, 305664, 2.0],
-    ["64", "EMULSION THERMOGENE ALOES", "Soins de la peau", 13000, 8854, 12028, 0.059],
-    ["635", "START YOUR JOURNEY BOOST", "Packs (combo)", 323000, 221935, 306385, 2.0],
-    ["69", "R3 FACTEUR ALOES", "Soins de la peau", 28500, 19514, 26502, 0.13],
-    ["659", "DX4", "Packs (combo)", 115500, 79990, 108678, 0.533],
-    ["187", "ALPHA E FACTOR", "Soins de la peau", 30000, 20109, 27320, 0.134],
-    ["205", "ALOE MSM GEL", "Soins de la peau", 20500, 13954, 18957, 0.093],
-    ["37", "NATURE-MIN", "Nutrition", 16000, 10816, 14682, 0.072],
-    ["238", "ALOE SCRUB", "Soins de la peau", 13500, 9307, 12638, 0.062],
-    ["48", "ABSORBENT C", "Nutrition", 15000, 10356, 14073, 0.069],
-    ["554", "INFINITE HYDRATING CLEANSER", "Soins de la peau", 24500, 16853, 22867, 0.112],
-    ["65", "AIL ET THYM", "Nutrition", 16000, 10816, 14675, 0.072],
-    ["555", "INFINITE FIRMING SERUM", "Soins de la peau", 38500, 26859, 36449, 0.179],
-    ["68", "FIELDS OF GREEN", "Nutrition", 11500, 7657, 10393, 0.051],
-    ["556", "INFINITE FIRMING COMPLEX", "Soins de la peau", 38500, 26807, 36375, 0.179],
-    ["72", "LYCIUM PLUS", "Nutrition", 26000, 18013, 24473, 0.12],
-    ["558", "INFINITE RESTORING CREAM", "Soins de la peau", 43000, 29989, 40694, 0.2],
-    ["188", "B12 PLUS", "Nutrition", 13500, 9307, 12638, 0.062],
-    ["559", "SMOOTHING EXFOLIATOR", "Soins de la peau", 16000, 10950, 14868, 0.073],
-    ["206", "FOREVER CALCIUM", "Nutrition", 21500, 14697, 19975, 0.098],
-    ["560", "BALANCING TONER", "Soins de la peau", 19000, 13062, 17730, 0.087],
-    ["215", "FOREVER MULTI-MACA", "Nutrition", 23500, 16057, 21811, 0.107],
-    ["561", "EYE CREME", "Soins de la peau", 16000, 10950, 14868, 0.073],
-    ["264", "FOREVER ACTIVE HA", "Nutrition", 29500, 20414, 27729, 0.136],
-    ["612", "ALOE ACTIVATOR", "Soins de la peau", 14000, 9605, 13054, 0.064],
-    ["312", "FOREVER CARDIOHEALTH", "Nutrition", 29000, 19960, 27112, 0.133],
-    ["618", "HYDRATING SERUM US", "Soins de la peau", 30500, 21016, 28547, 0.14],
-    ["354", "FOREVER KIDS", "Nutrition", 13000, 9003, 12229, 0.06],
-    ["645", "PROTECT DAY LOTION", "Soins de la peau", 32000, 21908, 29736, 0.146],
-    ["355", "FOREVER IMMUBLEND", "Nutrition", 20500, 13954, 18957, 0.093],
-    ["647", "ALOE BODY LOTION", "Soins de la peau", 20000, 13664, 18548, 0.091],
-    ["374", "VITOLIZE MEN", "Nutrition", 26000, 18013, 24473, 0.12],
-    ["651", "DEEP MOISTURIZING CREAM", "Soins de la peau", 32000, 22213, 30145, 0.148],
-    ["375", "VITOLIZE WOMEN", "Nutrition", 27500, 19068, 25893, 0.127],
-    ["653", "REPLENISHING SKIN OIL", "Soins de la peau", 26500, 18161, 24644, 0.121],
-    ["376", "FOREVER ARCTIC SEA", "Nutrition", 26000, 18013, 24473, 0.12],
-    ["686", "FOREVER VITAMIN C", "Soins de la peau", 42500, 29714, 40329, 0.198],
-    ["439", "FOREVER DAILY", "Nutrition", 17500, 12006, 16310, 0.08],
-    ["687", "FOREVER BAKUCHIOL", "Soins de la peau", 42500, 29714, 40329, 0.198],
-    ["464", "FOREVER FIBER", "Nutrition", 25000, 17262, 23447, 0.115],
-    ["504", "FOREVER ARGI+STICK PACKS", "Nutrition", 65500, 45474, 61695, 0.303],
-    ["14", "GELEE BAIN ALOES", "Soins personnels", 16000, 10816, 14682, 0.072],
-    ["551", "FOREVER MOVE", "Nutrition", 55000, 37490, 50878, 0.25],
-    ["22", "ALOE LEVRES", "Soins personnels", 3500, 2096, 2855, 0.014],
-    ["566", "FOREVER IMMUNE GUMMY", "Nutrition", 32000, 22213, 30145, 0.148],
-    ["28", "FOREVER BRIGHT ALOES", "Soins personnels", 7000, 4654, 6319, 0.031],
-    ["610", "FOREVER ACTIVE PRO B", "Nutrition", 32000, 22072, 29974, 0.147],
-    ["40", "ALOE FIRST", "Soins personnels", 17500, 11857, 16109, 0.079],
-    ["621", "FOREVER SUPERGREENS", "Nutrition", 34000, 23112, 31409, 0.154],
-    ["67", "STICK DEODORANT ALOES", "Soins personnels", 7000, 4594, 6245, 0.029],
-    ["622", "FOREVER FOCUS", "Nutrition", 72500, 50135, 68095, 0.334],
-    ["284", "AVOCADO SOAP", "Soins personnels", 6500, 4468, 6066, 0.027],
-    ["624", "FOREVER IVISION", "Nutrition", 30500, 21016, 28547, 0.14],
-    ["564", "ALOE COOLING LOTION", "Soins personnels", 13000, 9003, 12229, 0.06],
-    ["654", "DX4 INNERPACK", "Nutrition", 30500, 21038, 28547, 0.14],
-    ["633", "ALOE LIQUID SOAP", "Soins personnels", 16500, 11255, 15284, 0.075],
-    ["656", "FOREVER PLANT PROTEIN POUCH", "Nutrition", 48500, 33475, 45429, 0.223],
-    ["640", "ALOE JOJOBA SHAMPOO", "Soins personnels", 19000, 13062, 17730, 0.087],
-    ["613", "FOREVER MARINE COLLAGENE", "Nutrition", 69000, 48284, 65531, 0.327],
-    ["641", "ALOE JOJOBA CONDITIONER", "Soins personnels", 20500, 13954, 18927, 0.093],
-    ["676", "FOREVER ALOE TURM", "Nutrition", 6000, 3903, 5301, 0.026],
-    ["642", "NOURISHING HAIR OIL", "Soins personnels", 24000, 16660, 22607, 0.111],
-    ["643", "ALOFA WOMEN'S PERFUME", "Soins personnels", 29000, 20109, 27298, 0.134],
-    ["644", "MALOSI MEN'S COLOGNE", "Soins personnels", 29000, 20109, 27298, 0.134],
-    ["646", "ALOE BODY WASH", "Soins personnels", 19500, 13508, 18332, 0.09],
-    ["664", "FOREVER BIO CELLULOSE MASK X3", "Soins personnels", 27500, 19061, 25863, 0.127]
+    // code, nom, catégorie, prix public (client), prix FBO et client privilégié : réservés aux abonnés (servis par le serveur), CC — 93 produits
+    ["815", "PULPE D'ALOES", "Buvables", 22000, null, null, 0.1],
+    ["71", "GARCINIA PLUS", "Gestion du poids", 26000, null, null, 0.12],
+    ["834", "ALOE BERRY NECTAR", "Buvables", 22000, null, null, 0.1],
+    ["289", "FOREVER LEAN", "Gestion du poids", 36500, null, null, 0.167],
+    ["877", "COEUR D'ALOES", "Buvables", 22000, null, null, 0.1],
+    ["463", "FOREVER THERM", "Gestion du poids", 25000, null, null, 0.114],
+    ["896", "FOREVER FREEDOM", "Buvables", 32000, null, null, 0.146],
+    ["470", "LITE ULTRA 15 SERVING VANILLE", "Gestion du poids", 26500, null, null, 0.122],
+    ["200", "INFUSION FLEUR ALOES", "Buvables", 15500, null, null, 0.07],
+    ["471", "LITE ULTRA 15 SERVING CHOCOLAT", "Gestion du poids", 26500, null, null, 0.122],
+    ["716", "PULPE D'ALOES 33 ML", "Buvables", 7000, null, null, 0.03],
+    ["520", "FAST BREAK BAR", "Gestion du poids", 5000, null, null, 0.021],
+    ["821", "FOREVER FAB", "Buvables", 5000, null, null, 0.019],
+    ["26", "POLLEN FOREVER", "Produits de la ruche", 13000, null, null, 0.06],
+    ["456", "VITAL 5 – GEL", "Packs (combo)", 223000, null, null, 1.029],
+    ["27", "PROPOLIS FOREVER", "Produits de la ruche", 28500, null, null, 0.13],
+    ["457", "VITAL 5 – BERRY NECTAR", "Packs (combo)", 223000, null, null, 1.029],
+    ["36", "GELEE ROYALE FOREVER", "Produits de la ruche", 28500, null, null, 0.13],
+    ["458", "VITAL 5 – BITS N' PEACHES", "Packs (combo)", 223000, null, null, 1.029],
+    ["207", "FOREVER BEE HONEY NEW BOTTLE", "Produits de la ruche", 15500, null, null, 0.07],
+    ["459", "VITAL 5 – FREEDOM", "Packs (combo)", 262000, null, null, 1.209],
+    ["528", "BEGINNER 1&2 VANILLA", "Packs (combo)", 127000, null, null, 0.586],
+    ["51", "ALOE PROPOLIS CREME (TUBES)", "Soins de la peau", 16000, null, null, 0.077],
+    ["547", "CLEAN 9", "Packs (combo)", 104500, null, null, 0.482],
+    ["61", "GELEE ALOES", "Soins de la peau", 13000, null, null, 0.059],
+    ["548", "CLEAN 9", "Packs (combo)", 104500, null, null, 0.482],
+    ["63", "EMULSION VISAGE ALOES", "Soins de la peau", 13000, null, null, 0.059],
+    ["634", "START YOUR JOURNEY", "Packs (combo)", 325500, null, null, 2.0],
+    ["64", "EMULSION THERMOGENE ALOES", "Soins de la peau", 13000, null, null, 0.059],
+    ["635", "START YOUR JOURNEY BOOST", "Packs (combo)", 323000, null, null, 2.0],
+    ["69", "R3 FACTEUR ALOES", "Soins de la peau", 28500, null, null, 0.13],
+    ["659", "DX4", "Packs (combo)", 115500, null, null, 0.533],
+    ["187", "ALPHA E FACTOR", "Soins de la peau", 30000, null, null, 0.134],
+    ["205", "ALOE MSM GEL", "Soins de la peau", 20500, null, null, 0.093],
+    ["37", "NATURE-MIN", "Nutrition", 16000, null, null, 0.072],
+    ["238", "ALOE SCRUB", "Soins de la peau", 13500, null, null, 0.062],
+    ["48", "ABSORBENT C", "Nutrition", 15000, null, null, 0.069],
+    ["554", "INFINITE HYDRATING CLEANSER", "Soins de la peau", 24500, null, null, 0.112],
+    ["65", "AIL ET THYM", "Nutrition", 16000, null, null, 0.072],
+    ["555", "INFINITE FIRMING SERUM", "Soins de la peau", 38500, null, null, 0.179],
+    ["68", "FIELDS OF GREEN", "Nutrition", 11500, null, null, 0.051],
+    ["556", "INFINITE FIRMING COMPLEX", "Soins de la peau", 38500, null, null, 0.179],
+    ["72", "LYCIUM PLUS", "Nutrition", 26000, null, null, 0.12],
+    ["558", "INFINITE RESTORING CREAM", "Soins de la peau", 43000, null, null, 0.2],
+    ["188", "B12 PLUS", "Nutrition", 13500, null, null, 0.062],
+    ["559", "SMOOTHING EXFOLIATOR", "Soins de la peau", 16000, null, null, 0.073],
+    ["206", "FOREVER CALCIUM", "Nutrition", 21500, null, null, 0.098],
+    ["560", "BALANCING TONER", "Soins de la peau", 19000, null, null, 0.087],
+    ["215", "FOREVER MULTI-MACA", "Nutrition", 23500, null, null, 0.107],
+    ["561", "EYE CREME", "Soins de la peau", 16000, null, null, 0.073],
+    ["264", "FOREVER ACTIVE HA", "Nutrition", 29500, null, null, 0.136],
+    ["612", "ALOE ACTIVATOR", "Soins de la peau", 14000, null, null, 0.064],
+    ["312", "FOREVER CARDIOHEALTH", "Nutrition", 29000, null, null, 0.133],
+    ["618", "HYDRATING SERUM US", "Soins de la peau", 30500, null, null, 0.14],
+    ["354", "FOREVER KIDS", "Nutrition", 13000, null, null, 0.06],
+    ["645", "PROTECT DAY LOTION", "Soins de la peau", 32000, null, null, 0.146],
+    ["355", "FOREVER IMMUBLEND", "Nutrition", 20500, null, null, 0.093],
+    ["647", "ALOE BODY LOTION", "Soins de la peau", 20000, null, null, 0.091],
+    ["374", "VITOLIZE MEN", "Nutrition", 26000, null, null, 0.12],
+    ["651", "DEEP MOISTURIZING CREAM", "Soins de la peau", 32000, null, null, 0.148],
+    ["375", "VITOLIZE WOMEN", "Nutrition", 27500, null, null, 0.127],
+    ["653", "REPLENISHING SKIN OIL", "Soins de la peau", 26500, null, null, 0.121],
+    ["376", "FOREVER ARCTIC SEA", "Nutrition", 26000, null, null, 0.12],
+    ["686", "FOREVER VITAMIN C", "Soins de la peau", 42500, null, null, 0.198],
+    ["439", "FOREVER DAILY", "Nutrition", 17500, null, null, 0.08],
+    ["687", "FOREVER BAKUCHIOL", "Soins de la peau", 42500, null, null, 0.198],
+    ["464", "FOREVER FIBER", "Nutrition", 25000, null, null, 0.115],
+    ["504", "FOREVER ARGI+STICK PACKS", "Nutrition", 65500, null, null, 0.303],
+    ["14", "GELEE BAIN ALOES", "Soins personnels", 16000, null, null, 0.072],
+    ["551", "FOREVER MOVE", "Nutrition", 55000, null, null, 0.25],
+    ["22", "ALOE LEVRES", "Soins personnels", 3500, null, null, 0.014],
+    ["566", "FOREVER IMMUNE GUMMY", "Nutrition", 32000, null, null, 0.148],
+    ["28", "FOREVER BRIGHT ALOES", "Soins personnels", 7000, null, null, 0.031],
+    ["610", "FOREVER ACTIVE PRO B", "Nutrition", 32000, null, null, 0.147],
+    ["40", "ALOE FIRST", "Soins personnels", 17500, null, null, 0.079],
+    ["621", "FOREVER SUPERGREENS", "Nutrition", 34000, null, null, 0.154],
+    ["67", "STICK DEODORANT ALOES", "Soins personnels", 7000, null, null, 0.029],
+    ["622", "FOREVER FOCUS", "Nutrition", 72500, null, null, 0.334],
+    ["284", "AVOCADO SOAP", "Soins personnels", 6500, null, null, 0.027],
+    ["624", "FOREVER IVISION", "Nutrition", 30500, null, null, 0.14],
+    ["564", "ALOE COOLING LOTION", "Soins personnels", 13000, null, null, 0.06],
+    ["654", "DX4 INNERPACK", "Nutrition", 30500, null, null, 0.14],
+    ["633", "ALOE LIQUID SOAP", "Soins personnels", 16500, null, null, 0.075],
+    ["656", "FOREVER PLANT PROTEIN POUCH", "Nutrition", 48500, null, null, 0.223],
+    ["640", "ALOE JOJOBA SHAMPOO", "Soins personnels", 19000, null, null, 0.087],
+    ["613", "FOREVER MARINE COLLAGENE", "Nutrition", 69000, null, null, 0.327],
+    ["641", "ALOE JOJOBA CONDITIONER", "Soins personnels", 20500, null, null, 0.093],
+    ["676", "FOREVER ALOE TURM", "Nutrition", 6000, null, null, 0.026],
+    ["642", "NOURISHING HAIR OIL", "Soins personnels", 24000, null, null, 0.111],
+    ["643", "ALOFA WOMEN'S PERFUME", "Soins personnels", 29000, null, null, 0.134],
+    ["644", "MALOSI MEN'S COLOGNE", "Soins personnels", 29000, null, null, 0.134],
+    ["646", "ALOE BODY WASH", "Soins personnels", 19500, null, null, 0.09],
+    ["664", "FOREVER BIO CELLULOSE MASK X3", "Soins personnels", 27500, null, null, 0.127]
   ];
   function produitsGrille() {
     var pk = pack(); if (!pk) return [];
@@ -2267,7 +2268,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
   function chargerPacksServeur() {
     // Mise à jour des grilles sans toucher au code : packs/CI.json, packs/CD.json… à côté de l'application
-    if (!window.fetch || location.protocol === 'file:') return;
+    if (!window.fetch || location.protocol === 'file:' || window.API_ABO) return;
     Object.keys(MARCHES).forEach(function (c) {
       fetch('packs/' + c + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (!j) return; var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return;
@@ -2785,8 +2786,160 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   chargerPacksServeur();
   window.addEventListener('hashchange', route);
   route();
-  window.__VIA = { AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
+  window.__VIA = { setPack: function (c, j) { var v = verifierPack(j); if (v.erreurs.length || j.marche !== c) return; PACKS_SERVEUR[c] = j; SYN = null; route(); }, AGENTS: AGENTS, version: VERSION, interp: function (t) { return interpreter(t); } };
 })();
+</script>
+<script>
+/* Vainqueur IA — Accès personnel et abonnement (V1.5). S'appuie sur le serveur des abonnements (API_ABO). */
+(function () {
+  var API = window.API_ABO || '';
+  if (!API || !window.fetch || !window.crypto || !crypto.subtle || !window.indexedDB) return;
+  var HORS_LIGNE_MAX = 3 * 864e5; // 3 jours sans réseau acceptés après la dernière ouverture réussie
+  var codeLien = window.__VIA_CODE_ACCES || '';
+
+  // ---------- Stockage de la clé du téléphone (privée, non exportable) ----------
+  function idb(op, val) {
+    return new Promise(function (ok, ko) {
+      var r = indexedDB.open('vainqueur-acces', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('k'); };
+      r.onsuccess = function () { var tx = r.result.transaction('k', op === 'get' ? 'readonly' : 'readwrite'), st = tx.objectStore('k'); var q = op === 'get' ? st.get('cle') : (op === 'del' ? st.delete('cle') : st.put(val, 'cle')); q.onsuccess = function () { ok(q.result); }; q.onerror = ko; };
+      r.onerror = ko;
+    });
+  }
+  function b64u(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function appel(chemin, corps) {
+    return fetch(API + chemin, corps ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function lire(k) { try { return JSON.parse(localStorage.getItem('via-acces-' + k)); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem('via-acces-' + k, JSON.stringify(v)); } catch (e) { } }
+  function dateFr(t) { return t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'; }
+  function nb(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function telAff(t) { return String(t || '').replace(/^\+(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})(\d*)$/, '+$1 $2 $3 $4 $5 $6').trim(); }
+  function waLien(tel, txt) { return 'https://wa.me/' + String(tel || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(txt); }
+
+  // ---------- Écran (par-dessus l'application) ----------
+  var css = '#via-acces{position:fixed;inset:0;z-index:9999;background:#F6F4EC;overflow:auto;font:18px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#132A1C}' +
+    '#via-acces header{background:#0B3A26;color:#fff;padding:16px;font-weight:800;font-size:20px}#via-acces header small{display:block;color:#E8C65A;font-weight:600;font-size:14px}' +
+    '#via-acces main{max-width:520px;margin:0 auto;padding:16px}#via-acces .c{background:#fff;border:1.5px solid #D9D3BF;border-radius:16px;padding:16px;margin-bottom:14px}' +
+    '#via-acces label{display:block;font-weight:700;color:#44564A;margin:12px 0 4px;font-size:15px}#via-acces input,#via-acces select{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:2px solid #D9D3BF;border-radius:12px;min-height:54px;background:#fff}' +
+    '#via-acces .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;font:inherit;font-weight:800;border:0;border-radius:14px;background:#0B3A26;color:#fff;margin-top:14px;cursor:pointer;text-decoration:none;box-sizing:border-box;padding:0 12px;text-align:center}' +
+    '#via-acces .b.wa{background:#1FA855}#via-acces .b.g{background:#fff;color:#132A1C;border:2px solid #D9D3BF}#via-acces .m{padding:10px 12px;border-radius:12px;margin-top:12px}#via-acces .err{background:#FDECEA;color:#7A1A12}#via-acces .ok{background:#E8F5EC;color:#0B5D3B}' +
+    '#via-acces .p{font-size:15px;color:#44564A}#via-bandeau{position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:#0B3A26;color:#fff;border-radius:14px;padding:10px 12px;font:15px/1.4 system-ui,Arial,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px #0004}' +
+    '#via-bandeau button{background:#E8C65A;color:#1a1300;border:0;border-radius:10px;font:inherit;font-weight:800;padding:8px 10px;cursor:pointer;white-space:nowrap}#via-bandeau .x{background:transparent;color:#fff;padding:4px 8px}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  function ecran(html) {
+    var e = document.getElementById('via-acces'); if (!e) { e = document.createElement('div'); e.id = 'via-acces'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); document.body.appendChild(e); }
+    e.innerHTML = '<header>Vainqueur IA<small>Mon accès personnel</small></header><main>' + html + '</main>'; return e;
+  }
+  function fermerEcran() { var e = document.getElementById('via-acces'); if (e) e.remove(); }
+  function bandeau(txt, bouton, action) {
+    var e = document.getElementById('via-bandeau'); if (e) e.remove();
+    e = document.createElement('div'); e.id = 'via-bandeau';
+    e.innerHTML = '<span style="flex:1">' + txt + '</span>' + (bouton ? '<button id="via-bd-go">' + bouton + '</button>' : '') + '<button class="x" aria-label="Fermer">✕</button>';
+    document.body.appendChild(e); var g = document.getElementById('via-bd-go'); if (g) g.onclick = action; e.querySelector('.x').onclick = function () { e.remove(); };
+  }
+
+  var CFG = lire('config') || { verrouillage: false };
+  function bloquant() { return !!CFG.verrouillage; }
+
+  // ---------- Activation ----------
+  function ecranActivation(message) {
+    var paysDef = '225';
+    var e = ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Connexion abonné</h2>' +
+      '<p class="p">Bienvenue sur <b>Vainqueur IA — Premiers pas</b>. Pour vous connecter la première fois sur ce téléphone, saisissez le code personnel reçu sur WhatsApp et votre numéro. Ensuite, l\'application vous reconnaîtra toute seule.</p>' +
+      '<label for="va-code">Mon code d\'accès</label><input id="va-code" autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX-XXXXX" value="' + esc(codeLien) + '">' +
+      '<label for="va-pays">Pays de mon numéro</label><select id="va-pays"><option value="225">Côte d\'Ivoire (+225)</option><option value="243">RD Congo (+243)</option><option value="242">Congo (+242)</option></select>' +
+      '<label for="va-tel">Mon numéro WhatsApp</label><input id="va-tel" inputmode="tel" placeholder="07 09 69 19 19">' +
+      '<button class="b" id="va-go">Me connecter</button><div id="va-m"></div>' + (message ? '<div class="m err">' + esc(message) + '</div>' : '') + '</section>' +
+      (bloquant() ? '' : '<button class="b g" id="va-plus-tard">Continuer sans me connecter (période de transition)</button>') +
+      (CFG.numero_support ? '<a class="b wa" href="' + esc(waLien(CFG.numero_support, 'Bonjour, je souhaite m\'abonner à Vainqueur IA — Premiers pas. Comment payer par Wave ?')) + '" target="_blank" rel="noopener">Pas encore abonné ? M\'abonner (' + nb(CFG.prix_mensuel || 5000) + ' ' + esc(CFG.devise || 'FCFA') + ' par mois)</a>' : ''));
+    e.querySelector('#va-pays').value = paysDef;
+    var pt = e.querySelector('#va-plus-tard'); if (pt) pt.onclick = function () { fermerEcran(); bandeauActivation(); };
+    e.querySelector('#va-go').onclick = function () {
+      var btn = this, m = e.querySelector('#va-m'), code = e.querySelector('#va-code').value, tel = e.querySelector('#va-tel').value.replace(/[^\d+]/g, ''), ind = e.querySelector('#va-pays').value;
+      if (!code.trim() || tel.length < 8) { m.className = 'm err'; m.textContent = 'Saisissez votre code et votre numéro WhatsApp.'; return; }
+      if (tel.charAt(0) !== '+') { if (ind === '243') tel = tel.replace(/^0/, ''); tel = '+' + ind + tel; }
+      btn.disabled = true; btn.textContent = 'Connexion…';
+      crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']).then(function (kp) {
+        return crypto.subtle.exportKey('jwk', kp.publicKey).then(function (jwk) {
+          return appel('/api/activer', { code: code, tel: tel, clePublique: { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y } }).then(function (r) {
+            if (r._status !== 200) throw new Error(r.erreur || 'Activation impossible');
+            return idb('put', { id: r.id, privee: kp.privateKey }).then(function () { codeLien = ''; m.className = 'm ok'; m.textContent = 'Bienvenue ' + (r.prenom || '') + ' ! Votre accès est activé sur ce téléphone.'; setTimeout(ouvrirSession, 900); });
+          });
+        });
+      }).catch(function (err) { m.className = 'm err'; m.textContent = err.message || 'Activation impossible. Vérifiez votre connexion internet.'; btn.disabled = false; btn.textContent = 'Me connecter'; });
+    };
+  }
+  function bandeauActivation() { bandeau('Connectez-vous avec votre accès abonné Vainqueur IA.', 'Me connecter', function () { document.getElementById('via-bandeau').remove(); ecranActivation(); }); }
+
+  // ---------- Abonnement échu ou accès bloqué ----------
+  function ecranAbonnement(r) {
+    var montant = nb(r.prix_mensuel || CFG.prix_mensuel || 5000) + ' ' + (r.devise || CFG.devise || 'FCFA');
+    var wave = r.numero_wave || CFG.numero_wave, sup = r.numero_support || CFG.numero_support;
+    var txt = 'Bonjour, je viens de payer mon abonnement Vainqueur IA (' + montant + ') par Wave. Voici la capture du paiement.';
+    var e = ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Mon abonnement est arrivé à échéance</h2>' +
+      (r.paye_jusquau ? '<p>Payé jusqu\'au <b>' + dateFr(r.paye_jusquau) + '</b>.</p>' : '<p>Aucun paiement n\'est encore enregistré pour votre accès.</p>') +
+      '<p><b>Pour continuer :</b></p><ol style="padding-left:20px;margin:0"><li>Envoyez <b>' + esc(montant) + '</b> par <b>Wave</b>' + (wave ? ' au <b>' + esc(telAff(wave)) + '</b>' : '') + '.</li><li>Envoyez la capture du paiement sur WhatsApp.</li><li>Dès que votre administrateur a enregistré le paiement, touchez « J\'ai payé, réessayer ».</li></ol>' +
+      (sup ? '<a class="b wa" href="' + esc(waLien(sup, txt)) + '" target="_blank" rel="noopener">Envoyer ma capture sur WhatsApp</a>' : '') +
+      '<button class="b" id="va-re">J\'ai payé, réessayer</button>' + (bloquant() ? '' : '<button class="b g" id="va-plus-tard">Continuer pour l\'instant</button>') + '</section>');
+    e.querySelector('#va-re').onclick = ouvrirSession;
+    var pt = e.querySelector('#va-plus-tard'); if (pt) pt.onclick = function () { fermerEcran(); bandeau('Votre abonnement Vainqueur IA est à renouveler.', 'Renouveler', function () { document.getElementById('via-bandeau').remove(); ecranAbonnement(r); }); };
+  }
+  function ecranBloque(r) {
+    var sup = CFG.numero_support;
+    var e = ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Accès non disponible</h2><p>' + esc(r.erreur || 'Ce téléphone n\'est pas autorisé.') + '</p>' +
+      (sup ? '<a class="b wa" href="' + esc(waLien(sup, 'Bonjour, mon accès Vainqueur IA ne fonctionne plus sur mon téléphone. Pouvez-vous m\'aider ?')) + '" target="_blank" rel="noopener">Contacter le support</a>' : '') +
+      '<button class="b g" id="va-code2">J\'ai reçu un nouveau code</button>' + (bloquant() ? '' : '<button class="b g" id="va-plus-tard">Continuer pour l\'instant</button>') + '</section>');
+    e.querySelector('#va-code2').onclick = function () { idb('del').then(function () { ecranActivation(); }); };
+    var pt = e.querySelector('#va-plus-tard'); if (pt) pt.onclick = fermerEcran;
+  }
+
+  // ---------- Ouverture de session ----------
+  var JETON = null;
+  function chargerGrilles() {
+    ['CI', 'CD', 'CG'].forEach(function (c) {
+      fetch(API + '/api/pack/' + c, { headers: { Authorization: 'Bearer ' + JETON } }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && window.__VIA && window.__VIA.setPack) window.__VIA.setPack(c, j); }).catch(function () { });
+    });
+  }
+  function ouvrirSession() {
+    return idb('get').then(function (k) {
+      if (!k) { ecranActivation(); return; }
+      return appel('/api/defi?id=' + encodeURIComponent(k.id)).then(function (d) {
+        if (!d.nonce) throw new Error('reseau');
+        return crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.privee, new TextEncoder().encode(d.nonce)).then(function (sig) {
+          return appel('/api/session', { id: k.id, nonce: d.nonce, signature: b64u(sig) });
+        });
+      }).then(function (r) {
+        if (r._status === 200) {
+          JETON = r.jeton; ecrire('derniere', { t: Date.now(), paye_jusquau: r.paye_jusquau, prenom: r.prenom }); fermerEcran();
+          var bd = document.getElementById('via-bandeau'); if (bd) bd.remove();
+          chargerGrilles();
+          if (r.en_grace) bandeau('Votre abonnement a pris fin le ' + dateFr(r.paye_jusquau) + '. Renouvelez-le pour ne pas être coupé.', 'Renouveler', function () { document.getElementById('via-bandeau').remove(); ecranAbonnement(r); });
+          else if (r.paye_jusquau - Date.now() < 5 * 864e5) bandeau('Votre abonnement se termine le ' + dateFr(r.paye_jusquau) + '.', 'Renouveler', function () { document.getElementById('via-bandeau').remove(); ecranAbonnement(r); });
+          return;
+        }
+        if (r._status === 402) return ecranAbonnement(r);
+        if (r._status === 403) return ecranBloque(r);
+        if (codeLien) return ecranActivation();
+        throw new Error('reseau');
+      });
+    }).catch(function () {
+      // Pas de réseau : on laisse travailler quelques jours après la dernière ouverture réussie
+      var d = lire('derniere');
+      if (codeLien) return ecranActivation('Pas de connexion internet : l\'activation demande internet. Réessayez quand vous êtes connecté.');
+      if (bloquant() && !(d && Date.now() - d.t < HORS_LIGNE_MAX)) ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Connexion nécessaire</h2><p>Connectez-vous à internet pour vérifier votre accès, puis réessayez.</p><button class="b" id="va-re">Réessayer</button></section>').querySelector('#va-re').onclick = ouvrirSession;
+    });
+  }
+
+  // ---------- Démarrage ----------
+  appel('/api/config').then(function (c) { if (c && c._status === 200) { CFG = c; ecrire('config', c); } }).catch(function () { })
+    .then(ouvrirSession);
+  window.__VIA_ACCES = { ouvrir: ouvrirSession, activer: ecranActivation };
+})();
+
 </script>
 </body>
 </html>
