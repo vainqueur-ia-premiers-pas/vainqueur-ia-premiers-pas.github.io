@@ -2927,6 +2927,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
         }
         if (r._status === 402) return ecranAbonnement(r);
         if (r._status === 403) return ecranBloque(r);
+        if (r._status === 401 && r.code === 'defi') { if (!ouvrirSession.essai) { ouvrirSession.essai = 1; return ouvrirSession(); } return idb('del').then(function () { ecranActivation(); }); }
         if (codeLien) return ecranActivation();
         throw new Error('reseau');
       });
