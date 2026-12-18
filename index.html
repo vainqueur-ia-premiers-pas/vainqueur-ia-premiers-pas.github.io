@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vainqueur IA">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>Vainqueur IA — Premiers pas</title>
 <meta name="claude:search" content="Application mobile d'apprentissage en français pour débutants et seniors : 18 assistants rangés en quatre piliers (vendre, créer, former, piloter) qui préparent des messages WhatsApp, des affiches, des scripts vidéo et des plans d'objectifs. Grands boutons verts et or, texte agrandissable, défi de 7 jours et guide pour bien parler à une IA. Fonctionne sans compte, les données restent sur le téléphone.">
 <style>
@@ -18,7 +22,7 @@ main{max-width:680px;margin:0 auto;padding:12px 14px 110px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--g);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .top .tt{flex:1;min-width:0}.top .t1{font-weight:800;font-size:1em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .t2{font-size:.68em;color:var(--o2);letter-spacing:.5px}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border-radius:14px;color:#fff;text-decoration:none;font-size:1.05em;font-weight:700;border:2px solid rgba(255,255,255,.35);padding:0 8px;background:transparent}
-.logo{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--o2);color:var(--g);font-weight:900;font-size:.85em;flex:none}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#fff;overflow:hidden;color:var(--g);font-weight:900;font-size:.85em;flex:none}
 .hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;border-radius:18px;padding:20px 18px;margin:6px 0 14px}
 .hero h1{font-size:1.35em;margin:0;color:var(--o2);line-height:1.2}.hero p{margin:8px 0 0;color:#E3F0E7}
 h2.q{font-size:1.2em;margin:18px 4px 10px;color:var(--g)}
@@ -72,6 +76,45 @@ a{color:#0B5D3B}
 .nav a.mic{background:var(--o2);color:#3A2A00;border-radius:16px 16px 0 0}
 .btn[disabled]{opacity:.7}
 </style>
+<style>
+.via-inst{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:66px;margin:0 0 14px;padding:10px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#C9961E,#E8C65A);color:#132A1C;font:inherit;font-weight:800;font-size:1.05em;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.via-inst img{width:44px;height:44px;border-radius:12px;background:#fff;flex:none}
+.via-inst small{display:block;font-weight:600;font-size:.72em;color:#3a2a00}
+#via-inst-aide{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font:18px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+#via-inst-aide .bx{background:#fff;color:#132A1C;max-width:520px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#via-inst-aide h3{margin:0 0 8px;color:#0B3A26}#via-inst-aide ol{padding-left:22px;margin:8px 0}#via-inst-aide li{margin:6px 0}
+#via-inst-aide button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:#0B3A26;color:#fff;font:inherit;font-weight:800}
+</style>
+<script>
+(function(){
+  var invite = null;
+  var ua = navigator.userAgent || '';
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function installee(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  function maj(){ var b = document.querySelectorAll('.via-inst'); for (var i = 0; i < b.length; i++) b[i].style.display = installee() ? 'none' : ''; }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); invite = e; maj(); });
+  window.addEventListener('appinstalled', function(){ invite = null; maj(); fermer(); });
+  function fermer(){ var a = document.getElementById('via-inst-aide'); if (a) a.remove(); }
+  function aide(){
+    fermer();
+    var etapes = ios
+      ? '<ol><li>Ouvrez ce lien avec <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut ⬆️), en bas de l\'écran.</li><li>Choisissez <b>« Sur l\'écran d\'accueil »</b>, puis <b>Ajouter</b>.</li></ol>'
+      : '<ol><li>Ouvrez ce lien avec <b>Chrome</b>.</li><li>Touchez les <b>3 points ⋮</b> en haut à droite.</li><li>Choisissez <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b>, puis confirmez.</li></ol>';
+    var d = document.createElement('div'); d.id = 'via-inst-aide'; d.setAttribute('role','dialog');
+    d.innerHTML = '<div class="bx"><h3>📲 Installer Vainqueur IA</h3><p>L\'icône Vainqueur apparaîtra sur votre téléphone, comme une vraie application.</p>' + etapes + '<button type="button" id="via-inst-ok">J\'ai compris</button></div>';
+    d.addEventListener('click', function(ev){ if (ev.target === d || ev.target.id === 'via-inst-ok') fermer(); });
+    document.body.appendChild(d);
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('.via-inst'); if (!b) return;
+    ev.preventDefault();
+    if (invite) { invite.prompt(); invite.userChoice.then(function(){ invite = null; maj(); }).catch(function(){}); }
+    else aide();
+  });
+  window.VIA_INSTALL = { html: function(){ return installee() ? '' : '<button type="button" class="via-inst"><img src="/icons/icon-192.png" alt=""><span>📲 Installer l\'application<small>Ajoutez Vainqueur IA sur votre téléphone en 1 clic</small></span></button>'; } };
+  if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+})();
+</script>
 </head>
 <body class="t1">
 <div id="app"></div>
@@ -1448,7 +1491,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   var KEY = 'vainqueur-ia-debutant-v1';
-  var VERSION = 'V1.5 — accès personnel et abonnement, 17/12/2026';
+  var VERSION = 'V1.6 — logo, icône et installation sur le téléphone, 18/12/2026';
   var SUPPORT = '2250709691919';
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -1777,7 +1820,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
 
   // ---------- Rendu commun ----------
   function header(titre, sous, retour) {
-    return '<header class="top">' + (retour ? '<a class="ic" href="' + retour + '" aria-label="Retour">←</a>' : '<span class="logo">VIA</span>') +
+    return '<header class="top">' + (retour ? '<a class="ic" href="' + retour + '" aria-label="Retour">←</a>' : '<span class="logo"><img src="/icons/logo-96.png" alt="Logo Réseau Vainqueur" width="46" height="46" style="width:100%;height:100%;display:block"></span>') +
       '<div class="tt"><div class="t1">' + esc(titre) + '</div><div class="t2">' + esc(sous || 'VAINQUEUR IA · PREMIERS PAS') + '</div></div>' +
       '<a class="ic" href="#/" aria-label="Accueil">🏠</a></header>';
   }
@@ -1807,7 +1850,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     var nb = Object.keys(S.faits).length;
     var html = header('Vainqueur IA', 'PREMIERS PAS · ' + VERSION.split(' — ')[0]) + '<main>' +
       '<section class="hero"><h1>Bonjour' + (S.profil.prenom ? ' ' + esc(S.profil.prenom) : '') + ' 👋</h1><p>Votre équipe de 18 assistants pour vendre, créer, former et piloter. Simple, pas à pas.</p>' + (nb ? '<p><b>' + nb + ' / 18</b> exercices faits</p>' : '') + '</section>' +
-      carteMarche() + '<button class="btn gold" id="home-voix" style="min-height:64px;font-size:1.1em">🎤 Dites-moi ce que vous voulez faire</button>' +
+      (window.VIA_INSTALL ? window.VIA_INSTALL.html() : '') + carteMarche() + '<button class="btn gold" id="home-voix" style="min-height:64px;font-size:1.1em">🎤 Dites-moi ce que vous voulez faire</button>' +
       '<h2 class="q">Que voulez-vous faire aujourd\'hui ?</h2><div class="grid4">' +
       Object.keys(PILIERS).map(function (k) { var p = PILIERS[k]; return '<a class="big ' + p.c + '" href="#/pilier/' + k + '"><span class="e">' + p.e + '</span>' + p.nom + '<small>' + p.d + '</small></a>'; }).join('') + '</div>' +
       '<a class="big p-trans" href="#/script" style="margin-top:12px;min-height:96px;flex-direction:row;gap:14px"><span class="e">🎬</span><span>Créer une vidéo<br><small>Script, puis vidéo MP4 · ' + restant() + '/' + QUOTA + ' gratuites aujourd\'hui</small></span></a>' +
@@ -2834,7 +2877,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function ecran(html) {
     finAttente();
     var e = document.getElementById('via-acces'); if (!e) { e = document.createElement('div'); e.id = 'via-acces'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); document.body.appendChild(e); }
-    e.innerHTML = '<header>Vainqueur IA<small>Mon accès personnel</small></header><main>' + html + '</main>'; return e;
+    e.innerHTML = '<header style="display:flex;align-items:center;gap:12px"><img src="/icons/logo-96.png" alt="" width="48" height="48" style="border-radius:50%;background:#fff;flex:none"><span>Vainqueur IA<small>Mon accès personnel</small></span></header><main>' + (window.VIA_INSTALL ? window.VIA_INSTALL.html() : '') + html + '</main>'; return e;
   }
   function fermerEcran() { var e = document.getElementById('via-acces'); if (e) e.remove(); }
   function bandeau(txt, bouton, action) {
