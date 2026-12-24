@@ -118,6 +118,56 @@ a{color:#0B5D3B}
   if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
 })();
 </script>
+<style>
+html.via-fete-on .top,html.via-fete-on #via-acces header{background:linear-gradient(90deg,#0B3A26,#7A1420 50%,#0B3A26)}html.via-fete-on #via-acces header{position:relative}
+html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 6px 3px,#E8C65A 0 3px,transparent 4px) 0 0/24px 8px,radial-gradient(circle at 18px 3px,#D42B3A 0 3px,transparent 4px) 0 0/24px 8px;pointer-events:none}
+#via-fete{position:relative;overflow:hidden;margin:6px 0 12px;padding:14px 16px 14px 62px;border-radius:16px;background:linear-gradient(135deg,#7A1420,#B3263A);color:#fff;border:2px solid #E8C65A;box-shadow:0 3px 12px rgba(122,20,32,.3)}
+#via-fete .fe{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:2em;line-height:1}
+#via-fete b{display:block;color:#FFE9A8;font-size:1.05em;line-height:1.25}
+#via-fete span{display:block;font-size:.8em;opacity:.95;margin-top:2px}
+#via-acces #via-fete{font-size:16px}
+#via-neige{position:fixed;inset:0;pointer-events:none;z-index:10040;overflow:hidden}
+#via-neige i{position:absolute;top:-24px;color:#fff;text-shadow:0 0 2px #0B3A26,0 0 5px rgba(11,58,38,.6);font-style:normal;animation:via-chute linear infinite;opacity:.9}
+#via-neige i.or{color:#E8C65A;text-shadow:0 0 3px rgba(0,0,0,.35)}
+@keyframes via-chute{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#via-neige{display:none}}
+</style>
+<script>
+(function(){
+  // Thème de Noël et de fin d'année : du 1er décembre au 14 janvier inclus. Disparaît tout seul le 15 janvier.
+  var d = new Date(), m = d.getMonth(), j = d.getDate();
+  if (!(m === 11 || (m === 0 && j < 15))) return;
+  var annee = m === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  var noel = m === 11 && j <= 26;
+  var titre = noel ? 'Joyeux Noël ! 🎁' : 'Bonne et heureuse année ' + annee + ' ! 🥂';
+  var sous = noel ? 'Et bonne fin d\'année ' + (annee - 1) + ' à toute la famille Vainqueur.' : 'Élever les valeurs, bâtir l\'avenir.';
+  var html = '<span class="fe">' + (noel ? '🎄' : '🎆') + '</span><b>' + titre + '</b><span>' + sous + '</span>';
+  function bandeau(){
+    var c = document.querySelector('#via-acces main') || document.querySelector('body > main, main');
+    if (!c || c.querySelector('#via-fete')) return;
+    var h = location.hash || ''; if (!document.querySelector('#via-acces main') && h !== '' && h !== '#' && h !== '#/') return;
+    var e = document.createElement('div'); e.id = 'via-fete'; e.setAttribute('role','note'); e.innerHTML = html;
+    var inst = c.querySelector(':scope > .via-inst');
+    c.insertBefore(e, inst ? inst.nextSibling : c.firstChild);
+  }
+  function neige(){
+    if (document.getElementById('via-neige')) return;
+    var n = document.createElement('div'); n.id = 'via-neige'; n.setAttribute('aria-hidden','true');
+    var s = '', car = ['❄','❅','✦','❆','✧'];
+    for (var i = 0; i < 18; i++) {
+      var or = i % 3 === 0;
+      s += '<i class="' + (or ? 'or' : '') + '" style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + (10 + Math.random() * 12).toFixed(0) + 'px;animation-duration:' + (9 + Math.random() * 9).toFixed(1) + 's;animation-delay:-' + (Math.random() * 18).toFixed(1) + 's">' + car[i % car.length] + '</i>';
+    }
+    n.innerHTML = s; document.body.appendChild(n);
+  }
+  function go(){
+    document.documentElement.classList.add('via-fete-on');
+    neige(); bandeau();
+    new MutationObserver(function(){ bandeau(); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+</script>
 </head>
 <body class="t1">
 <div id="app"></div>
@@ -1494,7 +1544,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   var KEY = 'vainqueur-ia-debutant-v1';
-  var VERSION = 'V1.7 — bouton Installer qui tremble, 18/12/2026';
+  var VERSION = 'V1.8 — thème de Noël et de fin d\'année (jusqu\'au 14/01), 24/12/2026';
   var SUPPORT = '2250709691919';
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
