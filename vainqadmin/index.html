@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 </section>
 
 <div id="app" class="cache">
-<nav><button data-v="tableau" class="on">Partenaires</button><button data-v="paiements">Paiements</button><button data-v="reglages">Réglages</button><button data-v="journal">Journal</button></nav>
+<nav><button data-v="tableau" class="on">Partenaires</button><button data-v="paiements">Paiements</button><button data-v="rediffusions">Rediffusions</button><button data-v="reglages">Réglages</button><button data-v="journal">Journal</button></nav>
 <main>
   <section id="v-tableau">
     <div id="avert-wave" class="alerte cache">Le numéro Wave n'est pas encore renseigné : les messages de relance afficheront « [numéro Wave] ». Allez dans <b>Réglages</b>.</div>
@@ -73,6 +73,10 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
     <div class="liste" id="liste"></div>
   </section>
   <section id="v-paiements" class="cache"><div class="kpis" id="kpis-pay"></div><div id="tab-pay"></div></section>
+  <section id="v-rediffusions" class="cache">
+    <div class="barre"><p class="note" style="flex:1 1 260px;margin:0">Les vidéos affichées ici sont visibles par les abonnés à jour, dans l'onglet « Replay Formation ».</p><button class="btn or" id="b-rediff">+ Ajouter une rediffusion</button></div>
+    <div class="liste" id="liste-rediff"></div>
+  </section>
   <section id="v-reglages" class="cache">
     <div class="carte">
       <div class="row">
@@ -137,12 +141,13 @@ $('#b-cnx').onclick = async () => { try { $('#e-cnx').style.display = 'none'; aw
 $('#mdp').onkeydown = e => { if (e.key === 'Enter') $('#b-cnx').click(); };
 $('#b-sortie').onclick = async () => { await api('deconnexion', {}).catch(() => { }); montrerConnexion(); };
 $('#b-export').onclick = async () => { try { const r = await fetch(API + '/api/admin/export.csv', { credentials: API ? 'omit' : 'same-origin', headers: JETON ? { Authorization: 'Admin ' + JETON } : {} }); if (!r.ok) throw new Error('Export impossible'); const u = URL.createObjectURL(await r.blob()), l = document.createElement('a'); l.href = u; l.download = 'partenaires-vainqueur-ia.csv'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); } catch (e) { toast(e.message); } };
-$$('nav button').forEach(b => b.onclick = () => { VUE = b.dataset.v; $$('nav button').forEach(x => x.classList.toggle('on', x === b)); ['tableau', 'paiements', 'reglages', 'journal'].forEach(v => $('#v-' + v).classList.toggle('cache', v !== VUE)); afficher(); });
+$$('nav button').forEach(b => b.onclick = () => { VUE = b.dataset.v; $$('nav button').forEach(x => x.classList.toggle('on', x === b)); ['tableau', 'paiements', 'rediffusions', 'reglages', 'journal'].forEach(v => $('#v-' + v).classList.toggle('cache', v !== VUE)); afficher(); });
 
 function afficher() {
   if (!D) return;
   if (VUE === 'tableau') return afficherTableau();
   if (VUE === 'paiements') return afficherPaiements();
+  if (VUE === 'rediffusions') return afficherRediffusions();
   if (VUE === 'reglages') return afficherReglages();
   if (VUE === 'journal') return afficherJournal();
 }
@@ -272,6 +277,38 @@ async function afficherPaiements() {
   $('#kpis-pay').innerHTML = Object.keys(parMois).sort().reverse().slice(0, 6).map(k => `<div class="kpi or"><b>${nb(parMois[k])}</b><span>${new Date(k + '-01').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span></div>`).join('') || '';
   $('#tab-pay').innerHTML = L.length ? '<table><tr><th>Date</th><th>Partenaire</th><th>Montant</th><th>Mois</th><th>Période</th><th>Réf. Wave</th></tr>' + L.map(y => `<tr${y.annule ? ' style="text-decoration:line-through;color:#999"' : ''}><td>${dateFr(y.paye_le)}</td><td>${esc(y.prenom)} ${esc(y.nom)}<br><span class="note">${telAff(esc(y.tel))}</span></td><td>${nb(y.montant)} ${esc(D.reglages.devise)}</td><td>${y.mois}</td><td>${dateFr(y.du)} → ${dateFr(y.au)}</td><td>${esc(y.reference)}</td></tr>`).join('') + '</table>' : '<div class="vide">Aucun paiement enregistré.</div>';
 }
+// ----- Rediffusions du mercredi -----
+const jourFr = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+function dernierMercredi() { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 4) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+async function afficherRediffusions() {
+  const z = $('#liste-rediff');
+  try {
+    const L = (await api('rediffusions')).rediffusions;
+    z.innerHTML = L.length ? L.map(r => `<div class="carte" data-id="${esc(r.id)}"><div class="l1"><span class="nom">${esc(r.titre)}</span><span class="tag ${r.masquee ? 'e-suspendu' : 'e-actif'}">${r.masquee ? 'Masquée' : 'Visible'}</span></div>
+      <div class="det">${esc(jourFr(r.date))}</div>
+      <div class="act"><button class="btn petit gris" data-r="modifier">Modifier</button><button class="btn petit gris" data-r="${r.masquee ? 'afficher' : 'masquer'}">${r.masquee ? 'Afficher' : 'Masquer'}</button><button class="btn petit rouge" data-r="supprimer">Supprimer</button></div></div>`).join('') : '<div class="vide">Aucune rediffusion pour le moment.</div>';
+    $$('#liste-rediff [data-r]').forEach(b => b.onclick = async () => {
+      const r = L.find(x => x.id === b.closest('.carte').dataset.id), a = b.dataset.r;
+      if (a === 'modifier') return formRediffusion(r);
+      if (a === 'supprimer' && !confirm('Retirer « ' + r.titre + ' » de la liste ? La vidéo elle-même ne sera pas effacée.')) return;
+      try { await api('rediffusions/' + r.id + '/' + a, {}); await afficherRediffusions(); toast({ masquer: 'Rediffusion masquée', afficher: 'Rediffusion visible', supprimer: 'Rediffusion retirée' }[a]); } catch (e) { toast(e.message); }
+    });
+  } catch (e) { z.innerHTML = '<div class="vide">' + esc(e.message) + '</div>'; }
+}
+function formRediffusion(r) {
+  ouvrir(`<h3>${r ? 'Modifier la rediffusion' : 'Ajouter une rediffusion'}</h3>
+    <label class="f"><span>Lien de la vidéo</span><input id="v-lien" type="url" inputmode="url" placeholder="Collez le lien YouTube ici" value="${esc(r?.lien)}"></label>
+    <label class="f"><span>Titre de la formation</span><input id="v-titre" maxlength="120" value="${esc(r?.titre)}"></label>
+    <label class="f"><span>Date de la formation</span><input id="v-date" type="date" value="${esc(r?.date || dernierMercredi())}"></label>
+    <label class="f"><span>Résumé (facultatif)</span><textarea id="v-desc" maxlength="500" style="min-height:80px">${esc(r?.description)}</textarea></label>
+    <div class="erreur"></div><div class="pied"><button class="btn gris" data-fermer>Annuler</button><button class="btn" id="v-ok">${r ? 'Enregistrer' : 'Publier pour les abonnés'}</button></div>`, () => {
+    $('#v-ok').onclick = async () => {
+      const b = $('#v-ok'); b.disabled = true;
+      try { await api('rediffusions' + (r ? '/' + r.id + '/modifier' : ''), { lien: $('#v-lien').value, titre: $('#v-titre').value, date: $('#v-date').value, description: $('#v-desc').value }); $('#d').close(); await afficherRediffusions(); toast(r ? 'Modifications enregistrées' : 'Rediffusion publiée'); } catch (e) { erreurD(e); b.disabled = false; }
+    };
+  });
+}
+$('#b-rediff').onclick = () => formRediffusion();
 function afficherReglages() { Object.keys(D.reglages).forEach(k => { const e = $('#r-' + k); if (e) e.value = D.reglages[k]; }); }
 $('#b-reglages').onclick = async () => {
   try { const x = {}; Object.keys(D.reglages).forEach(k => { const e = $('#r-' + k); if (e) x[k] = e.value.trim(); }); if (x.prix_mensuel) x.prix_mensuel = x.prix_mensuel.replace(/\D/g, '');
@@ -279,7 +316,7 @@ $('#b-reglages').onclick = async () => {
     await api('reglages', x); await charger(); toast('Réglages enregistrés'); } catch (e) { toast(e.message); }
 };
 $('#b-pack').onclick = async () => { const f = $('#f-pack').files[0]; if (!f) return toast('Choisissez d\'abord le fichier'); try { const r = await api('pack', JSON.parse(await f.text())); toast('Grille ' + r.marche + ' importée : ' + r.produits + ' produits'); } catch (e) { toast(e.message.includes('JSON') ? 'Fichier illisible' : e.message); } };
-const JTXT = { partenaire_cree: 'Partenaire ajouté', paiement_enregistre: 'Paiement enregistré', paiement_annule: 'Paiement annulé', code_envoye: 'Nouveau code préparé', appareil_coupe: 'Ancien téléphone coupé', acces_active: 'Accès activé sur un téléphone', activation_refusee: 'Activation refusée', session_ouverte: 'Ouverture de l\'application', session_refusee: 'Ouverture refusée', relance: 'Relance préparée', suspendu: 'Accès suspendu', reactive: 'Accès réactivé', revoque: 'Accès révoqué', modifie: 'Fiche modifiée', admin_connexion: 'Connexion administrateur', admin_refuse: 'Mot de passe administrateur refusé', admin_bloque: 'Administration bloquée (trop d\'essais)', reglages_modifies: 'Réglages modifiés', pack_importe: 'Grille importée' };
+const JTXT = { partenaire_cree: 'Partenaire ajouté', paiement_enregistre: 'Paiement enregistré', paiement_annule: 'Paiement annulé', code_envoye: 'Nouveau code préparé', appareil_coupe: 'Ancien téléphone coupé', acces_active: 'Accès activé sur un téléphone', activation_refusee: 'Activation refusée', session_ouverte: 'Ouverture de l\'application', session_refusee: 'Ouverture refusée', relance: 'Relance préparée', suspendu: 'Accès suspendu', reactive: 'Accès réactivé', revoque: 'Accès révoqué', modifie: 'Fiche modifiée', admin_connexion: 'Connexion administrateur', admin_refuse: 'Mot de passe administrateur refusé', admin_bloque: 'Administration bloquée (trop d\'essais)', reglages_modifies: 'Réglages modifiés', pack_importe: 'Grille importée', rediffusion_ajoutee: 'Rediffusion ajoutée', rediffusion_modifier: 'Rediffusion modifiée', rediffusion_masquer: 'Rediffusion masquée', rediffusion_afficher: 'Rediffusion réaffichée', rediffusion_supprimer: 'Rediffusion supprimée' };
 async function afficherJournal() {
   const L = await api('journal'), noms = Object.fromEntries(D.partenaires.map(p => [p.id, p.prenom + ' ' + p.nom]));
   $('#tab-journal').innerHTML = '<table><tr><th>Quand</th><th>Événement</th><th>Partenaire</th><th>Détail</th></tr>' + L.filter(j => j.type !== 'session_ouverte').map(j => `<tr><td>${new Date(j.t).toLocaleString('fr-FR')}</td><td>${esc(JTXT[j.type] || j.type)}</td><td>${esc(noms[j.partenaire_id] || '')}</td><td>${esc(j.detail)}</td></tr>`).join('') + '</table>';

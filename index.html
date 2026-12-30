@@ -49,7 +49,7 @@ textarea{line-height:1.45}textarea.out{background:#FBF8EE}
 .warn{background:#FDECEA;color:#7A1A12;border-radius:10px;padding:10px 12px;font-size:.88em;margin:10px 0 0;display:none}.warn.on{display:block}
 .info{background:#EEF4FB;color:#183C6B;border-radius:10px;padding:10px 12px;font-size:.88em;margin:10px 0 0}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-decoration:none;color:var(--g);font-weight:700;font-size:.72em}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-decoration:none;color:var(--g);font-weight:700;font-size:min(.72em,3.6vw);white-space:nowrap;line-height:1.2;text-align:center}
 .nav a .e{font-size:1.5em;line-height:1.1}.nav a.on{background:#F1EAD2}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#132A1C;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
 table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t td,table.t th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}table.t th{background:#F1EAD2}
@@ -131,6 +131,7 @@ html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"
 #via-neige i.or{color:#E8C65A;text-shadow:0 0 3px rgba(0,0,0,.35)}
 @keyframes via-chute{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#via-neige{display:none}}
+body:has(#rd iframe) #via-neige{display:none} /* rien devant le lecteur vidéo */
 </style>
 <script>
 (function(){
@@ -1544,7 +1545,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   var KEY = 'vainqueur-ia-debutant-v1';
-  var VERSION = 'V1.8 — thème de Noël et de fin d\'année (jusqu\'au 14/01), 24/12/2026';
+  var VERSION = 'V1.9 — replay des formations, thème de Noël et de fin d\'année (jusqu\'au 14/01), 24/12/2026';
   var SUPPORT = '2250709691919';
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -1907,6 +1908,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       '<h2 class="q">Que voulez-vous faire aujourd\'hui ?</h2><div class="grid4">' +
       Object.keys(PILIERS).map(function (k) { var p = PILIERS[k]; return '<a class="big ' + p.c + '" href="#/pilier/' + k + '"><span class="e">' + p.e + '</span>' + p.nom + '<small>' + p.d + '</small></a>'; }).join('') + '</div>' +
       '<a class="big p-trans" href="#/script" style="margin-top:12px;min-height:96px;flex-direction:row;gap:14px"><span class="e">🎬</span><span>Créer une vidéo<br><small>Script, puis vidéo MP4 · ' + restant() + '/' + QUOTA + ' gratuites aujourd\'hui</small></span></a>' +
+      '<a class="big p-trans" href="#/rediffusions" style="margin-top:12px;min-height:96px;flex-direction:row;gap:14px"><span class="e">🎓</span><span>Replay Formation<br><small>Revoir nos formations du mercredi</small></span></a>' +
       '<div class="lst" style="margin-top:14px">' +
       '<a href="#/grille"><span class="n">🧮</span><div><b>Grille tarifaire et calcul des CC</b><span>Additionnez les produits : prix et CC en direct</span></div></a>' +
       '<a href="#/defi"><span class="n">🏆</span><div><b>Mon défi des 7 jours</b><span>Une action utile par jour</span></div><span class="ok">' + defiNb() + '/7</span></a>' +
@@ -2227,9 +2229,9 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
 
   // ---------- Navigation ----------
   function nav(r) {
-    var items = [['#/', '🏠', 'Accueil'], ['#/agents', '🗂️', 'Assistants'], ['voix', '🎤', 'Parler'], ['#/grille', '🧮', 'Calcul CC'], ['#/reglages', '⚙️', 'Aide']];
+    var items = [['#/', '🏠', 'Accueil'], ['#/agents', '🗂️', 'Assistants'], ['voix', '🎤', 'Parler'], ['#/grille', '🧮', 'Calcul'], ['#/rediffusions', '🎓', 'Replay<br>Formation'], ['#/reglages', '⚙️', 'Aide']];
     if (r === '#/bienvenue') return '';
-    return '<nav class="nav">' + items.map(function (i) { return i[0] === 'voix' ? '<a href="#" id="nav-voix" class="mic" aria-label="Parler"><span class="e">🎤</span>Parler</a>' : '<a href="' + i[0] + '" class="' + (r === i[0] ? 'on' : '') + '"><span class="e">' + i[1] + '</span>' + i[2] + '</a>'; }).join('') + '</nav>';
+    return '<nav class="nav">' + items.map(function (i) { return i[0] === 'voix' ? '<a href="#" id="nav-voix" class="mic" aria-label="Parler"><span class="e">🎤</span>Parler</a>' : '<a href="' + i[0] + '" class="' + (r === i[0] || (i[0] === '#/rediffusions' && r.indexOf('#/rediffusion/') === 0) ? 'on' : '') + '"><span class="e">' + i[1] + '</span>' + i[2] + '</a>'; }).join('') + '</nav>';
   }
   function route() {
     var h = location.hash || '#/', m, html;
@@ -2237,6 +2239,8 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     fermerVoix();
     if ((m = h.match(/^#\/pilier\/(\w+)/))) html = vPilier(m[1]);
     else if ((m = h.match(/^#\/agent\/(\w+)/))) html = vAgent(m[1]);
+    else if ((m = h.match(/^#\/rediffusion\/([\w-]+)$/))) html = vRediffusion();
+    else if (h === '#/rediffusions') html = vRediffusions();
     else if (h === '#/agents') html = vAgents();
     else if (h === '#/defi') html = vDefi();
     else if (h === '#/grille') html = vGrille();
@@ -2252,11 +2256,42 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     apres(h, m);
   }
 
+  // ---------- Rediffusions du mercredi (réservées aux abonnés, données par le serveur) ----------
+  function dateLongue(d) { var t = new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function vRediffusions() {
+    return header('🎓 Replay Formation', 'Nos formations du mercredi', '#/') + '<main><p class="small">Touchez une formation pour la revoir. Ces vidéos sont réservées aux abonnés : merci de ne pas les partager.</p><div id="rd" aria-live="polite"><p class="small">Chargement…</p></div></main>';
+  }
+  function vRediffusion() { return header('🎓 Replay Formation', 'Nos formations du mercredi', '#/rediffusions') + '<main><div id="rd" aria-live="polite"><p class="small">Chargement…</p></div></main>'; }
+  function lireRediffusions(chemin, afficher) {
+    var ici = location.hash, acces = window.__VIA_ACCES;
+    function montrer(html) { var z = $('#rd'); if (z && location.hash === ici) z.innerHTML = html; }
+    if (!acces || !acces.lire) { if (document.readyState !== 'complete') window.addEventListener('load', function () { if (location.hash === ici) lireRediffusions(chemin, afficher); }, { once: true }); else montrer('<p class="info">Les rediffusions ne sont pas disponibles sur ce navigateur.</p>'); return; }
+    acces.lire(chemin).then(function (j) { montrer(afficher(j)); }).catch(function (e) {
+      montrer('<section class="card"><p>' + esc(e.message) + '</p><button class="btn sec" id="rd-re">Réessayer</button></section>');
+      var b = $('#rd-re'); if (b) b.onclick = route;
+    });
+  }
+  function chargerRediffusions() {
+    lireRediffusions('/api/rediffusions', function (j) {
+      if (!j.rediffusions.length) return '<section class="card"><p style="margin:0">La première rediffusion arrive bientôt.</p></section>';
+      return '<div class="lst">' + j.rediffusions.map(function (r) { return '<a href="#/rediffusion/' + esc(r.id) + '"><span class="n">▶️</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
+    });
+  }
+  function chargerRediffusion(id) {
+    lireRediffusions('/api/rediffusions/' + id, function (r) {
+      if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(r.lecteur)) return '<p class="info">Vidéo momentanément indisponible.</p>';
+      return '<div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="' + esc(r.lecteur) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+        '<h2 class="q">' + esc(r.titre) + '</h2><p class="small">' + esc(dateLongue(r.date)) + '</p>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
+    });
+  }
+
   // ---------- Branchements ----------
   function apres(h, m) {
     $$('[data-cp]').forEach(function (b) { b.onclick = function () { copier(b.dataset.cp); }; });
     var ex = $('#exo'); if (ex) ex.onclick = function () { var id = m[1]; if (S.faits[id]) delete S.faits[id]; else S.faits[id] = aujourdhui(); save(); route(); if (S.faits[id]) toast('Bravo ! 🎉'); };
     if (h === '#/defi') $$('[data-j]').forEach(function (b) { b.onclick = function () { S.defi[b.dataset.j] = !S.defi[b.dataset.j]; save(); route(); }; });
+    if (h === '#/rediffusions') chargerRediffusions();
+    if (h.indexOf('#/rediffusion/') === 0) chargerRediffusion(m[1]);
     if (h === '#/reglages') brancherReglages();
     if (h === '#/grille') brancherGrille();
     if (h === '#/script') brancherScript();
@@ -3004,6 +3039,18 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
         .then(function (j) { if (j && window.__VIA && window.__VIA.setPack) window.__VIA.setPack(c, j); }).catch(function () { });
     });
   }
+  // Lecture réservée aux abonnés : attend l'ouverture de session, et la rouvre une fois si elle a expiré.
+  var OUVERTURE = null;
+  function lireAbonne(chemin) {
+    function demander() { return fetch(API + chemin, { headers: { Authorization: 'Bearer ' + JETON } }); }
+    function rouvrir() { JETON = null; return ouvrirSession(); }
+    return Promise.resolve(OUVERTURE).then(function () { if (!JETON) return rouvrir(); }).then(function () {
+      if (!JETON) throw new Error('Connectez-vous à internet avec votre accès abonné pour voir les rediffusions.');
+      return demander();
+    }).then(function (r) { return r.status !== 401 ? r : rouvrir().then(function () { if (!JETON) throw new Error('Votre session est terminée : reconnectez-vous.'); return demander(); }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || 'Service momentanément indisponible. Réessayez.'); return j; }); })
+      .catch(function (e) { throw e instanceof TypeError ? new Error('Pas de connexion internet. Réessayez.') : e; });
+  }
   function ouvrirSession() {
     return idb('get').then(function (k) {
       if (!k) { ecranActivation(); return; }
@@ -3036,9 +3083,9 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   // ---------- Démarrage ----------
-  appel('/api/config').then(function (c) { if (c && c._status === 200) { CFG = c; ecrire('config', c); } }).catch(function () { })
+  OUVERTURE = appel('/api/config').then(function (c) { if (c && c._status === 200) { CFG = c; ecrire('config', c); } }).catch(function () { })
     .then(ouvrirSession);
-  window.__VIA_ACCES = { ouvrir: ouvrirSession, activer: ecranActivation };
+  window.__VIA_ACCES = { ouvrir: ouvrirSession, activer: ecranActivation, lire: lireAbonne };
 })();
 
 </script>
