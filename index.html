@@ -1578,7 +1578,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function activite() { return S.profil.activite || 'les produits de bien-être à l\'aloe vera'; }
 
   // ---------- Téléphone et WhatsApp ----------
-  var PAYS = { '225': { nom: "Côte d'Ivoire", chiffres: 10 }, '243': { nom: 'RD Congo', chiffres: 9, zero: true }, '242': { nom: 'Congo', chiffres: 9 }, '229': { nom: 'Bénin', chiffres: 10 }, '228': { nom: 'Togo', chiffres: 8 }, '221': { nom: 'Sénégal', chiffres: 9 }, '226': { nom: 'Burkina Faso', chiffres: 8 }, '223': { nom: 'Mali', chiffres: 8 }, '237': { nom: 'Cameroun', chiffres: 9 }, '241': { nom: 'Gabon', chiffres: 0 }, '33': { nom: 'France', chiffres: 9 } };
+  var PAYS = { '225': { nom: "Côte d'Ivoire", chiffres: 10 }, '224': { nom: 'Guinée', chiffres: 9 }, '243': { nom: 'RD Congo', chiffres: 9, zero: true }, '242': { nom: 'Congo', chiffres: 9 }, '229': { nom: 'Bénin', chiffres: 10 }, '228': { nom: 'Togo', chiffres: 8 }, '221': { nom: 'Sénégal', chiffres: 9 }, '226': { nom: 'Burkina Faso', chiffres: 8 }, '223': { nom: 'Mali', chiffres: 8 }, '237': { nom: 'Cameroun', chiffres: 9 }, '241': { nom: 'Gabon', chiffres: 0 }, '33': { nom: 'France', chiffres: 9 } };
   function numeroIntl(pays, tel) {
     var d = String(tel || '').replace(/\D/g, '');
     if (!d) return { ok: false, vide: true };
@@ -2950,7 +2950,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     var e = ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Connexion abonné</h2>' +
       '<p class="p">Bienvenue sur <b>Vainqueur IA — Premiers pas</b>. Pour vous connecter la première fois sur ce téléphone, saisissez le code personnel reçu sur WhatsApp et votre numéro. Ensuite, l\'application vous reconnaîtra toute seule.</p>' +
       '<label for="va-code">Mon code d\'accès</label><input id="va-code" autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX-XXXXX" value="' + esc(codeLien) + '">' +
-      '<label for="va-pays">Pays de mon numéro</label><select id="va-pays"><option value="225">Côte d\'Ivoire (+225)</option><option value="243">RD Congo (+243)</option><option value="242">Congo (+242)</option></select>' +
+      '<label for="va-pays">Pays de mon numéro</label><select id="va-pays"><option value="225">Côte d\'Ivoire (+225)</option><option value="224">Guinée (+224)</option><option value="243">RD Congo (+243)</option><option value="242">Congo (+242)</option></select>' +
       '<label for="va-tel">Mon numéro WhatsApp</label><input id="va-tel" inputmode="tel" placeholder="07 09 69 19 19">' +
       '<button class="b" id="va-go">Me connecter</button><div id="va-m"></div>' + (message ? '<div class="m err">' + esc(message) + '</div>' : '') + '</section>' +
       (bloquant() ? '' : '<button class="b g" id="va-plus-tard">Continuer sans me connecter (période de transition)</button>') +
