@@ -111,11 +111,11 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ETATS = { actif: 'Actif', bientot: 'Fin dans moins de 7 jours', grace: 'Délai de grâce', expire: 'Expiré', non_paye: 'Non payé', a_activer: 'Payé, à activer', suspendu: 'Suspendu', revoque: 'Révoqué' };
-const PAYS = { CI: 'Côte d\'Ivoire', CD: 'RD Congo', CG: 'Congo' };
+const PAYS = { CI: 'Côte d\'Ivoire', GN: 'Guinée', CD: 'RD Congo', CG: 'Congo' };
 let D = null, VUE = 'tableau';
 const dateFr = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 const nb = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const telAff = t => { t = String(t); let m = t.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+225 ' + m.slice(1).join(' '); m = t.match(/^\+(24[23])(\d{2})(\d{3})(\d{4})$/); if (m) return '+' + m[1] + ' ' + m.slice(2).join(' '); return t; };
+const telAff = t => { t = String(t); let m = t.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+225 ' + m.slice(1).join(' '); m = t.match(/^\+(24[23])(\d{2})(\d{3})(\d{4})$/); if (m) return '+' + m[1] + ' ' + m.slice(2).join(' '); m = t.match(/^\+224(\d{3})(\d{2})(\d{2})(\d{2})$/); if (m) return '+224 ' + m.slice(1).join(' '); return t; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3500); }
 const API = (window.API_ADMIN || '').replace(/\/$/, '');
 let JETON = null; try { JETON = sessionStorage.getItem('via-adm'); } catch (e) { }
@@ -203,7 +203,7 @@ function brancherMois() { const m = $('#p-mois'); if (m) m.onchange = () => { $(
 $('#b-nouveau').onclick = () => ouvrir(`<h3>Nouveau partenaire</h3>
   <div class="row"><label class="f"><span>Prénom</span><input id="n-prenom"></label><label class="f"><span>Nom</span><input id="n-nom"></label></div>
   <div class="row"><label class="f"><span>Numéro WhatsApp</span><input id="n-tel" inputmode="tel" placeholder="07 09 69 19 19"></label>
-  <label class="f"><span>Pays</span><select id="n-pays"><option value="CI">Côte d'Ivoire (+225)</option><option value="CD">RD Congo (+243)</option><option value="CG">Congo (+242)</option></select></label></div>
+  <label class="f"><span>Pays</span><select id="n-pays"><option value="CI">Côte d'Ivoire (+225)</option><option value="GN">Guinée (+224)</option><option value="CD">RD Congo (+243)</option><option value="CG">Congo (+242)</option></select></label></div>
   <div class="row"><label class="f"><span>Manager</span><input id="n-manager"></label><label class="f"><span>Branche</span><input id="n-branche"></label><label class="f"><span>N° FBO (facultatif)</span><input id="n-fbo"></label></div>
   <label class="f" style="display:flex;gap:8px;align-items:center"><input id="n-paye" type="checkbox" style="width:auto;min-height:auto" checked> <b>Le paiement Wave est déjà reçu</b></label>
   <div id="n-pay">${formPaiement()}</div>
