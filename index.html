@@ -131,6 +131,7 @@ html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"
 #via-neige i.or{color:#E8C65A;text-shadow:0 0 3px rgba(0,0,0,.35)}
 @keyframes via-chute{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#via-neige{display:none}}
+.lst .mini{flex:none;width:38%;max-width:200px;aspect-ratio:16/9;border-radius:10px;background:#E4EDE6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.6em}
 body:has(#rd iframe) #via-neige{display:none} /* rien devant le lecteur vidéo */
 </style>
 <script>
@@ -2272,7 +2273,22 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     });
   }
   function sansAccent(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  var MINIATURES = {};
+  // La miniature passe par le serveur : l'identifiant YouTube n'apparaît pas dans la liste.
+  function chargerMiniature(z) {
+    var id = z.dataset.mini;
+    MINIATURES[id] = MINIATURES[id] || window.__VIA_ACCES.image('/api/rediffusions/' + id + '/miniature');
+    MINIATURES[id].then(function (u) { z.textContent = ''; z.style.backgroundImage = 'url("' + u + '")'; }).catch(function () { delete MINIATURES[id]; });
+  }
+  function chargerMiniatures() {
+    if (!window.__VIA_ACCES || !window.__VIA_ACCES.image) return;
+    var L = $$('#rd [data-mini]');
+    if (!window.IntersectionObserver) { L.forEach(chargerMiniature); return; }
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { o.unobserve(e.target); chargerMiniature(e.target); } }); }, { rootMargin: '200px' });
+    L.forEach(function (z) { o.observe(z); });
+  }
   function filtrerRediffusions() {
+    chargerMiniatures();
     var q = $('#rd-q'); if (!q) return;
     q.oninput = function () {
       var mots = sansAccent(q.value).split(/\s+/).filter(Boolean), n = 0;
@@ -2284,13 +2300,13 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     lireRediffusions('/api/rediffusions', function (j) {
       if (!j.rediffusions.length) return '<section class="card"><p style="margin:0">La première rediffusion arrive bientôt.</p></section>';
       return '<label class="f"><span>🔎 Rechercher une formation</span><input id="rd-q" type="search" autocomplete="off" placeholder="Ex. relance, produits, décembre"></label><p class="info" id="rd-vide" style="display:none">Aucune formation trouvée. Essayez un autre mot.</p>' +
-        '<div class="lst">' + j.rediffusions.map(function (r) { return '<a data-t="' + esc(sansAccent(r.titre + ' ' + r.description + ' ' + dateLongue(r.date))) + '" href="#/rediffusion/' + esc(r.id) + '"><span class="n">▶️</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
+        '<div class="lst">' + j.rediffusions.map(function (r) { return '<a data-t="' + esc(sansAccent(r.titre + ' ' + r.description + ' ' + dateLongue(r.date))) + '" href="#/rediffusion/' + esc(r.id) + '"><span class="mini" data-mini="' + esc(r.id) + '" aria-hidden="true">🎓</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
     }, filtrerRediffusions);
   }
   function chargerRediffusion(id) {
     lireRediffusions('/api/rediffusions/' + id, function (r) {
       if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(r.lecteur)) return '<p class="info">Vidéo momentanément indisponible.</p>';
-      return '<div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="' + esc(r.lecteur) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      return '<div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="' + esc(r.lecteur) + '&amp;autoplay=1" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
         '<h2 class="q">' + esc(r.titre) + '</h2><p class="small">' + esc(dateLongue(r.date)) + '</p>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
     });
   }
@@ -3051,16 +3067,19 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
   // Lecture réservée aux abonnés : attend l'ouverture de session, et la rouvre une fois si elle a expiré.
   var OUVERTURE = null;
-  function lireAbonne(chemin) {
+  function reponseAbonne(chemin) {
     function demander() { return fetch(API + chemin, { headers: { Authorization: 'Bearer ' + JETON } }); }
     function rouvrir() { JETON = null; return ouvrirSession(); }
     return Promise.resolve(OUVERTURE).then(function () { if (!JETON) return rouvrir(); }).then(function () {
       if (!JETON) throw new Error('Connectez-vous à internet avec votre accès abonné pour voir les rediffusions.');
       return demander();
-    }).then(function (r) { return r.status !== 401 ? r : rouvrir().then(function () { if (!JETON) throw new Error('Votre session est terminée : reconnectez-vous.'); return demander(); }); })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || 'Service momentanément indisponible. Réessayez.'); return j; }); })
+    }).then(function (r) { return r.status !== 401 ? r : rouvrir().then(function () { if (!JETON) throw new Error('Votre session est terminée : reconnectez-vous.'); return demander(); }); });
+  }
+  function lireAbonne(chemin) {
+    return reponseAbonne(chemin).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.erreur || 'Service momentanément indisponible. Réessayez.'); return j; }); })
       .catch(function (e) { throw e instanceof TypeError ? new Error('Pas de connexion internet. Réessayez.') : e; });
   }
+  function imageAbonne(chemin) { return reponseAbonne(chemin).then(function (r) { if (!r.ok) throw new Error('Image indisponible'); return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }); }
   function ouvrirSession() {
     return idb('get').then(function (k) {
       if (!k) { ecranActivation(); return; }
@@ -3095,7 +3114,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   // ---------- Démarrage ----------
   OUVERTURE = appel('/api/config').then(function (c) { if (c && c._status === 200) { CFG = c; ecrire('config', c); } }).catch(function () { })
     .then(ouvrirSession);
-  window.__VIA_ACCES = { ouvrir: ouvrirSession, activer: ecranActivation, lire: lireAbonne };
+  window.__VIA_ACCES = { ouvrir: ouvrirSession, activer: ecranActivation, lire: lireAbonne, image: imageAbonne };
 })();
 
 </script>
