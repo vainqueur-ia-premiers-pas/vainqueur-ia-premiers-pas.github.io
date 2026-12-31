@@ -132,6 +132,12 @@ html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"
 @keyframes via-chute{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#via-neige{display:none}}
 .lst .mini{flex:none;width:38%;max-width:200px;aspect-ratio:16/9;border-radius:10px;background:#E4EDE6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1.6em}
+.lv-v{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.lv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lv-b{margin-top:10px}#lv.sans .lv-b{display:none}.lv-t{display:flex;align-items:center;gap:10px;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--mu)}.lv-t input{flex:1;min-width:0;height:44px;accent-color:var(--g);padding:0;border:0;background:transparent}
+.lv-l{display:flex;gap:8px;margin-top:8px}.lv-l button{flex:1;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:2px solid var(--g);background:#fff;color:var(--g);font:inherit;font-weight:800;line-height:1.15;cursor:pointer;padding:4px}.lv-l small{font-size:max(12px,.62em);font-weight:700}.lv-l .gros{flex:1.6;background:var(--g);color:#fff;font-size:1.15em}
+#lv:fullscreen{background:#000;display:flex;flex-direction:column}#lv:-webkit-full-screen{background:#000;display:flex;flex-direction:column}#lv.plein{background:#000;display:flex;flex-direction:column}#lv.plein:not(:fullscreen){position:fixed;inset:0;z-index:10050}
+#lv.plein .lv-v{flex:1;aspect-ratio:auto;border-radius:0;min-height:200px}#lv.plein .lv-b{display:grid;grid-template-columns:1fr;margin:0;padding:6px 12px calc(8px + env(safe-area-inset-bottom));background:var(--g)}#lv.plein .lv-t{color:#fff}#lv.plein .lv-t input{accent-color:#e9c558}#lv.plein .lv-l .gros{background:#e9c558;border-color:#e9c558;color:#0d3b28}
+@media (orientation:landscape){#lv.plein .lv-b{grid-template-columns:1fr 1fr;column-gap:10px}#lv.plein .lv-t{grid-column:1/-1}#lv.plein .lv-t input{height:28px}#lv.plein .lv-l{margin-top:2px}#lv.plein .lv-l button{min-height:46px}}
 body:has(#rd iframe) #via-neige{display:none} /* rien devant le lecteur vidéo */
 </style>
 <script>
@@ -2306,9 +2312,71 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function chargerRediffusion(id) {
     lireRediffusions('/api/rediffusions/' + id, function (r) {
       if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(r.lecteur)) return '<p class="info">Vidéo momentanément indisponible.</p>';
-      return '<div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"><iframe src="' + esc(r.lecteur) + '&amp;autoplay=1" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      return '<div id="lv"><div class="lv-v"><iframe id="lv-f" src="' + esc(r.lecteur) + '&amp;autoplay=1&amp;controls=0&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;origin=' + encodeURIComponent(location.origin) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+        '<div class="lv-b" role="group" aria-label="Commandes de la vidéo"><div class="lv-t"><span id="lv-a">0:00</span><input type="range" id="lv-p" min="0" max="1000" value="0" aria-label="Position dans la vidéo"><span id="lv-d">0:00</span></div>' +
+        '<div class="lv-l"><button data-lv="recule" aria-label="Reculer de 10 secondes">⏪<small>10 s</small></button><button data-lv="lecture" class="gros" id="lv-j"><span>▶</span><small>Lecture</small></button><button data-lv="avance" aria-label="Avancer de 10 secondes">⏩<small>10 s</small></button></div>' +
+        '<div class="lv-l"><button data-lv="vitesse" id="lv-r">1×<small>Vitesse</small></button><button data-lv="son" id="lv-s"><span>🔊</span><small>Son</small></button><button data-lv="plein" id="lv-g"><span>⛶</span><small>Plein écran</small></button></div></div></div>' +
         '<h2 class="q">' + esc(r.titre) + '</h2><p class="small">' + esc(dateLongue(r.date)) + '</p>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
+    }, brancherLecteur);
+  }
+
+  // ---------- Nos boutons de lecture (API officielle de YouTube, boutons placés sous la vidéo, jamais dessus) ----------
+  var APIYT = null;
+  function apiYoutube() {
+    if (!APIYT) APIYT = new Promise(function (ok, ko) {
+      if (window.YT && window.YT.Player) return ok(window.YT);
+      window.onYouTubeIframeAPIReady = function () { ok(window.YT); };
+      var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = ko; document.head.appendChild(s);
+      setTimeout(ko, 10000);
     });
+    return APIYT.catch(function (e) { APIYT = null; throw e; });
+  }
+  function duree(s) { s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s % 60).slice(-2); }
+  function brancherLecteur() {
+    var zone = $('#lv'), cadre = $('#lv-f'); if (!zone) return;
+    var y = null, tire = false, muet = false, pret = false, pos = $('#lv-p'), VIT = [1, 1.25, 1.5, 0.75], v = 0;
+    // Si nos boutons ne peuvent pas marcher, on rend ceux de YouTube : la vidéo reste toujours utilisable.
+    function secours() { if (pret || !document.contains(cadre)) return; pret = true; zone.classList.add('sans'); cadre.src = cadre.src.replace('&controls=0&fs=0&disablekb=1', ''); }
+    function bouton(id, icone, texte) { var b = $(id); b.innerHTML = '<span>' + icone + '</span><small>' + texte + '</small>'; }
+    function temps() {
+      var d = y.getDuration() || 0, t = tire ? pos.value / 1000 * d : y.getCurrentTime() || 0;
+      $('#lv-a').textContent = duree(t); $('#lv-d').textContent = duree(d); if (!tire && d) pos.value = t / d * 1000;
+    }
+    function aller(t) { var d = y.getDuration() || 0; y.seekTo(Math.max(0, Math.min(t, d ? d - 1 : t)), true); }
+    function agrandir() {
+      var plein = document.fullscreenElement || document.webkitFullscreenElement;
+      if (plein) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      if (zone.classList.contains('plein')) return etatPlein(false);
+      var f = zone.requestFullscreen || zone.webkitRequestFullscreen;
+      if (!f) return etatPlein(true); // iPhone : la vidéo remplit la page
+      var p = f.call(zone); if (p && p.catch) p.catch(function () { etatPlein(true); });
+    }
+    function etatPlein(oui) { zone.classList.toggle('plein', oui); bouton('#lv-g', oui ? '✕' : '⛶', oui ? 'Réduire' : 'Plein écran'); }
+    zone.onfullscreenchange = zone.onwebkitfullscreenchange = function () { etatPlein(!!(document.fullscreenElement || document.webkitFullscreenElement)); };
+    $$('[data-lv]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.lv; if (a === 'plein') return agrandir(); if (!y || !pret) return;
+        if (a === 'lecture') { if (y.getPlayerState() === 1 || y.getPlayerState() === 3) y.pauseVideo(); else y.playVideo(); }
+        if (a === 'recule') aller(y.getCurrentTime() - 10);
+        if (a === 'avance') aller(y.getCurrentTime() + 10);
+        if (a === 'vitesse') { v = (v + 1) % VIT.length; y.setPlaybackRate(VIT[v]); bouton('#lv-r', String(VIT[v]).replace('.', ',') + '×', 'Vitesse'); }
+        if (a === 'son') { muet = !muet; if (muet) y.mute(); else y.unMute(); bouton('#lv-s', muet ? '🔇' : '🔊', muet ? 'Son coupé' : 'Son'); }
+      };
+    });
+    pos.oninput = function () { tire = true; if (pret && y) temps(); };
+    pos.onchange = function () { if (pret && y) { aller(pos.value / 1000 * y.getDuration()); } tire = false; };
+    setTimeout(secours, 12000);
+    apiYoutube().then(function (YT) {
+      if (pret || !document.contains(cadre)) return;
+      y = new YT.Player('lv-f', { events: {
+        onReady: function () {
+          if (pret) return; pret = true; temps();
+          var h = setInterval(function () { if (!document.contains(cadre)) return clearInterval(h); temps(); }, 500);
+        },
+        onStateChange: function (e) { var joue = e.data === 1 || e.data === 3; bouton('#lv-j', joue ? '⏸' : e.data === 0 ? '↻' : '▶', joue ? 'Pause' : e.data === 0 ? 'Revoir' : 'Lecture'); },
+        onError: function (e) { zone.classList.add('sans'); toast(e.data === 100 ? 'Cette vidéo n\'est plus disponible' : e.data === 101 || e.data === 150 ? 'Le propriétaire n\'autorise pas la lecture ici' : 'Lecture impossible pour le moment'); }
+      } });
+    }).catch(secours);
   }
 
   // ---------- Branchements ----------
