@@ -143,6 +143,10 @@ html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"
 #lv.plein .lv-t{order:2;flex:1;min-width:0;color:#fff}#lv.plein .lv-t input{accent-color:#e9c558;height:44px}#lv.plein .lv-l{order:1;margin:0;gap:6px}#lv.plein .lv-l:last-child{order:3}
 #lv.plein .lv-l button{flex:none;width:52px;min-height:46px;padding:2px;font-size:1em}#lv.plein .lv-l small{display:none}#lv.plein .lv-l .gros{width:64px;background:#e9c558;border-color:#e9c558;color:#0d3b28}
 @media (orientation:portrait) and (pointer:coarse){#lv.plein.tourne .lv-i{inset:auto;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#lv.plein.tourne .lv-b{padding:4px max(10px,env(safe-area-inset-bottom)) 4px max(10px,env(safe-area-inset-top))}}
+.rd-th{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 12px;padding:2px 14px 6px;scrollbar-width:none}.rd-th::-webkit-scrollbar{display:none}.rd-th button{flex:none;min-height:46px;padding:0 16px;border-radius:23px;border:2px solid var(--g);background:#fff;color:var(--g);font:inherit;font-size:.82em;font-weight:700;cursor:pointer}.rd-th button[aria-pressed=true]{background:var(--g);color:#fff}
+.lst .rd-t,.rd-t{display:inline-block;background:#F1EAD2;color:#5A4300;border-radius:8px;padding:2px 8px;font-size:.72em;font-weight:700;margin:4px 0}.lst .rd-e{color:#8A4B00;font-weight:800;margin-top:2px}.lst .rd-e.vu{color:#1B7A43}
+.rd-suite{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:16px;padding:14px;margin:0 0 14px;text-decoration:none}.rd-suite>span{flex:none;width:52px;height:52px;border-radius:50%;background:var(--o2);color:#3A2A00;display:flex;align-items:center;justify-content:center}.rd-suite b,.rd-suite small{display:block}.rd-suite small{font-size:.76em;color:#E9E2C8}
+.rd-rep button{min-height:44px;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 body:has(#rd iframe) #via-neige{display:none}body:has(#lv) .nav a.mic{display:none} /* rien devant le lecteur vidéo */
 </style>
 <script>
@@ -2284,7 +2288,18 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     });
   }
   function sansAccent(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  var MINIATURES = {};
+  // Reprise et formations vues : gardées sur ce téléphone seulement (un accès = un téléphone).
+  var CLE_SUIVI = 'via-replay';
+  function suivis() { try { return JSON.parse(localStorage.getItem(CLE_SUIVI)) || {}; } catch (e) { return {}; } }
+  function suivi(id) { return suivis()[id] || {}; }
+  function noterSuivi(id, x) { var T = suivis(); T[id] = Object.assign({}, T[id], x, { le: Date.now() }); try { localStorage.setItem(CLE_SUIVI, JSON.stringify(T)); } catch (e) { } }
+  function reprise(id) { var x = suivi(id); return x.t > 20 && x.d && x.t < x.d * 0.9 ? Math.floor(x.t) : 0; }
+  function etatSuivi(id) {
+    var x = suivi(id), t = reprise(id);
+    if (t) return '<span class="rd-e">▶ Reprendre à ' + duree(t) + '</span>';
+    return x.vu ? '<span class="rd-e vu">✓ Déjà vue</span>' : '';
+  }
+  var MINIATURES = {}, THEME = '';
   // La miniature passe par le serveur : l'identifiant YouTube n'apparaît pas dans la liste.
   function chargerMiniature(z) {
     var id = z.dataset.mini;
@@ -2301,28 +2316,37 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function filtrerRediffusions() {
     chargerMiniatures();
     var q = $('#rd-q'); if (!q) return;
-    q.oninput = function () {
+    function trier() {
       var mots = sansAccent(q.value).split(/\s+/).filter(Boolean), n = 0;
-      $$('#rd .lst a').forEach(function (a) { var ok = mots.every(function (m) { return a.dataset.t.indexOf(m) >= 0; }); a.style.display = ok ? '' : 'none'; if (ok) n++; });
-      $('#rd-vide').style.display = n ? 'none' : '';
-    };
+      $$('#rd .lst a').forEach(function (a) { var ok = (!THEME || (THEME === '*vues' ? a.dataset.vu !== '1' : a.dataset.theme === THEME)) && mots.every(function (m) { return a.dataset.t.indexOf(m) >= 0; }); a.style.display = ok ? '' : 'none'; if (ok) n++; });
+      $('#rd-vide').style.display = n ? 'none' : ''; $$('#rd .rd-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.th === THEME); });
+      var s = $('#rd-suite'); if (s) s.style.display = THEME || mots.length ? 'none' : '';
+    }
+    q.oninput = trier; $$('#rd .rd-th button').forEach(function (b) { b.onclick = function () { THEME = b.dataset.th; trier(); }; }); trier();
   }
   function chargerRediffusions() {
     lireRediffusions('/api/rediffusions', function (j) {
       if (!j.rediffusions.length) return '<section class="card"><p style="margin:0">La première rediffusion arrive bientôt.</p></section>';
-      return '<label class="f"><span>🔎 Rechercher une formation</span><input id="rd-q" type="search" autocomplete="off" placeholder="Ex. relance, produits, décembre"></label><p class="info" id="rd-vide" style="display:none">Aucune formation trouvée. Essayez un autre mot.</p>' +
-        '<div class="lst">' + j.rediffusions.map(function (r) { return '<a data-t="' + esc(sansAccent(r.titre + ' ' + r.description + ' ' + dateLongue(r.date))) + '" href="#/rediffusion/' + esc(r.id) + '"><span class="mini" data-mini="' + esc(r.id) + '" aria-hidden="true">🎓</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
+      var themes = [], suite = '', enCours = j.rediffusions.filter(function (r) { return reprise(r.id); }).sort(function (a, b) { return suivi(b.id).le - suivi(a.id).le; })[0];
+      j.rediffusions.forEach(function (r) { if (r.theme && themes.indexOf(r.theme) < 0) themes.push(r.theme); }); themes.sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+      var choix = [['', 'Toutes']].concat(themes.map(function (t) { return [t, t]; }));
+      if (j.rediffusions.some(function (r) { return suivi(r.id).vu; })) choix.push(['*vues', 'Pas encore vues']);
+      if (!choix.some(function (c) { return c[0] === THEME; })) THEME = '';
+      if (enCours) suite = '<a class="rd-suite" id="rd-suite" href="#/rediffusion/' + esc(enCours.id) + '"><span aria-hidden="true">▶</span><div><small>Continuer votre formation</small><b>' + esc(enCours.titre) + '</b><small>Reprendre à ' + duree(reprise(enCours.id)) + '</small></div></a>';
+      return (choix.length > 1 ? '<div class="rd-th" role="group" aria-label="Choisir un thème">' + choix.map(function (c) { return '<button data-th="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' : '') + '<label class="f"><span>🔎 Rechercher une formation</span><input id="rd-q" type="search" autocomplete="off" placeholder="Ex. relance, produits, décembre"></label><p class="info" id="rd-vide" style="display:none">Aucune formation trouvée. Essayez un autre mot ou un autre thème.</p>' + suite +
+        '<div class="lst">' + j.rediffusions.map(function (r) { return '<a data-theme="' + esc(r.theme || '') + '" data-vu="' + (suivi(r.id).vu ? 1 : 0) + '" data-t="' + esc(sansAccent(r.titre + ' ' + r.description + ' ' + (r.theme || '') + ' ' + dateLongue(r.date))) + '" href="#/rediffusion/' + esc(r.id) + '"><span class="mini" data-mini="' + esc(r.id) + '" aria-hidden="true">🎓</span><div><b>' + esc(r.titre) + '</b>' + (r.theme ? '<span class="rd-t">' + esc(r.theme) + '</span>' : '') + '<span>' + esc(dateLongue(r.date)) + '</span>' + etatSuivi(r.id) + '</div></a>'; }).join('') + '</div>';
     }, filtrerRediffusions);
   }
   function chargerRediffusion(id) {
     lireRediffusions('/api/rediffusions/' + id, function (r) {
       if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(r.lecteur)) return '<p class="info">Vidéo momentanément indisponible.</p>';
-      return '<div id="lv"><div class="lv-i"><div class="lv-v"><iframe id="lv-f" src="' + esc(r.lecteur) + '&amp;autoplay=1&amp;controls=0&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;origin=' + encodeURIComponent(location.origin) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      return '<div id="lv"><div class="lv-i"><div class="lv-v"><iframe id="lv-f" src="' + esc(r.lecteur) + (reprise(id) ? '&amp;start=' + reprise(id) : '') + '&amp;autoplay=1&amp;controls=0&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;origin=' + encodeURIComponent(location.origin) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
         '<div class="lv-b" role="group" aria-label="Commandes de la vidéo"><div class="lv-t"><span id="lv-a">0:00</span><input type="range" id="lv-p" min="0" max="1000" value="0" aria-label="Position dans la vidéo"><span id="lv-d">0:00</span></div>' +
         '<div class="lv-l"><button data-lv="recule" aria-label="Reculer de 10 secondes">⏪<small>10 s</small></button><button data-lv="lecture" class="gros" id="lv-j"><span>▶</span><small>Lecture</small></button><button data-lv="avance" aria-label="Avancer de 10 secondes">⏩<small>10 s</small></button></div>' +
         '<div class="lv-l"><button data-lv="vitesse" id="lv-r">1×<small>Vitesse</small></button><button data-lv="son" id="lv-s"><span>🔊</span><small>Son</small></button><button data-lv="plein" id="lv-g"><span>⛶</span><small>Plein écran</small></button></div></div></div></div>' +
-        '<h2 class="q">' + esc(r.titre) + '</h2><p class="small">' + esc(dateLongue(r.date)) + '</p>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
-    }, brancherLecteur);
+        (reprise(id) ? '<p class="info rd-rep" id="rd-rep">Reprise à ' + duree(reprise(id)) + '. <button id="rd-debut">↺ Revoir depuis le début</button></p>' : '') +
+        '<h2 class="q">' + esc(r.titre) + '</h2>' + (r.theme ? '<span class="rd-t">' + esc(r.theme) + '</span>' : '') + '<p class="small">' + esc(dateLongue(r.date)) + '</p><button class="btn sec" id="rd-vu"></button>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
+    }, function () { brancherLecteur(id); });
   }
 
   // ---------- Nos boutons de lecture (API officielle de YouTube, boutons placés sous la vidéo, jamais dessus) ----------
@@ -2337,9 +2361,19 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     return APIYT.catch(function (e) { APIYT = null; throw e; });
   }
   function duree(s) { s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s % 60).slice(-2); }
-  function brancherLecteur() {
+  function brancherLecteur(id) {
     var zone = $('#lv'), cadre = $('#lv-f'); if (!zone) return;
     var y = null, tire = false, muet = false, pret = false, pos = $('#lv-p'), VIT = [1, 1.25, 1.5, 0.75], v = 0;
+    var garde = 0, bv = $('#rd-vu'), bd = $('#rd-debut');
+    function boutonVu() { var vu = suivi(id).vu; bv.textContent = vu ? '✓ Déjà vue (toucher pour annuler)' : 'Marquer comme vue'; bv.setAttribute('aria-pressed', !!vu); }
+    bv.onclick = function () { var vu = !suivi(id).vu; noterSuivi(id, { vu: vu }); boutonVu(); toast(vu ? 'Formation marquée comme vue' : 'Formation à revoir'); }; boutonVu();
+    if (bd) bd.onclick = function () { if (!y || !pret) return; aller(0); y.playVideo(); $('#rd-rep').remove(); };
+    // On note la position toutes les 5 secondes ; à 90 %, la formation est vue et repartira du début.
+    function garder(force) {
+      if (!y || !pret || !y.getCurrentTime) return; var t = y.getCurrentTime() || 0, d = y.getDuration() || 0;
+      if (!d || tire || (!force && Math.abs(t - garde) < 5)) return; garde = t;
+      if (t >= d * 0.9) { noterSuivi(id, { t: 0, d: d, vu: true }); boutonVu(); } else if (t > 0) noterSuivi(id, { t: t, d: d });
+    }
     // Si nos boutons ne peuvent pas marcher, on rend ceux de YouTube : la vidéo reste toujours utilisable.
     function secours() { if (pret || !document.contains(cadre)) return; pret = true; zone.classList.add('sans'); cadre.src = cadre.src.replace('&controls=0&fs=0&disablekb=1', ''); }
     function bouton(id, icone, texte) { var b = $(id); b.innerHTML = '<span>' + icone + '</span><small>' + texte + '</small>'; }
@@ -2381,9 +2415,9 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       y = new YT.Player('lv-f', { events: {
         onReady: function () {
           if (pret) return; pret = true; temps();
-          var h = setInterval(function () { if (!document.contains(cadre)) return clearInterval(h); temps(); }, 500);
+          var h = setInterval(function () { if (!document.contains(cadre)) return clearInterval(h); temps(); if (y.getPlayerState() === 1) garder(); }, 500);
         },
-        onStateChange: function (e) { var joue = e.data === 1 || e.data === 3; bouton('#lv-j', joue ? '⏸' : e.data === 0 ? '↻' : '▶', joue ? 'Pause' : e.data === 0 ? 'Revoir' : 'Lecture'); },
+        onStateChange: function (e) { if (e.data === 2) garder(true); if (e.data === 0) { noterSuivi(id, { t: 0, d: y.getDuration(), vu: true }); boutonVu(); } var joue = e.data === 1 || e.data === 3; bouton('#lv-j', joue ? '⏸' : e.data === 0 ? '↻' : '▶', joue ? 'Pause' : e.data === 0 ? 'Revoir' : 'Lecture'); },
         onError: function (e) { zone.classList.add('sans'); toast(e.data === 100 ? 'Cette vidéo n\'est plus disponible' : e.data === 101 || e.data === 150 ? 'Le propriétaire n\'autorise pas la lecture ici' : 'Lecture impossible pour le moment'); }
       } });
     }).catch(secours);

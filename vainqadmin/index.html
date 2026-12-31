@@ -346,13 +346,16 @@ async function afficherPaiements() {
 }
 // ----- Rediffusions du mercredi -----
 const jourFr = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+// Thèmes proposés ; on peut aussi en écrire un nouveau, il sera proposé ensuite.
+const THEMES = ['Prospection', 'Relances et suivi', 'Produits', 'WhatsApp et publicité', 'Créer avec l\'IA', 'Équipe et duplication'];
+let RD = [];
 function dernierMercredi() { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 4) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 async function afficherRediffusions() {
   const z = $('#liste-rediff');
   try {
-    const L = (await api('rediffusions')).rediffusions;
+    const L = RD = (await api('rediffusions')).rediffusions;
     z.innerHTML = L.length ? L.map(r => `<div class="carte" data-id="${esc(r.id)}"><div class="l1"><span class="nom">${esc(r.titre)}</span><span class="tag ${r.masquee ? 'e-suspendu' : 'e-actif'}">${r.masquee ? 'Masquée' : 'Visible'}</span></div>
-      <div class="det">${esc(jourFr(r.date))}</div>
+      <div class="det">${esc(jourFr(r.date))} · ${r.theme ? esc(r.theme) : '<b>Sans thème</b>'}</div>
       <div class="act"><button class="btn petit gris" data-r="modifier">Modifier</button><button class="btn petit gris" data-r="${r.masquee ? 'afficher' : 'masquer'}">${r.masquee ? 'Afficher' : 'Masquer'}</button><button class="btn petit rouge" data-r="supprimer">Supprimer</button></div></div>`).join('') : '<div class="vide">Aucune rediffusion pour le moment.</div>';
     $$('#liste-rediff [data-r]').forEach(b => b.onclick = async () => {
       const r = L.find(x => x.id === b.closest('.carte').dataset.id), a = b.dataset.r;
@@ -367,11 +370,14 @@ function formRediffusion(r) {
     <label class="f"><span>Lien de la vidéo</span><input id="v-lien" type="url" inputmode="url" placeholder="Collez le lien YouTube ici" value="${esc(r?.lien)}"></label>
     <label class="f"><span>Titre de la formation</span><input id="v-titre" maxlength="120" value="${esc(r?.titre)}"></label>
     <label class="f"><span>Date de la formation</span><input id="v-date" type="date" value="${esc(r?.date || dernierMercredi())}"></label>
+    <label class="f"><span>Thème (touchez-en un, ou écrivez le vôtre)</span><input id="v-theme" maxlength="40" value="${esc(r?.theme)}"></label>
+    <div class="act" id="v-themes" style="display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px">${[...new Set([...THEMES, ...RD.map(x => x.theme).filter(Boolean)])].map(t => `<button type="button" class="btn petit gris" data-theme="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     <label class="f"><span>Résumé (facultatif)</span><textarea id="v-desc" maxlength="500" style="min-height:80px">${esc(r?.description)}</textarea></label>
     <div class="erreur"></div><div class="pied"><button class="btn gris" data-fermer>Annuler</button><button class="btn" id="v-ok">${r ? 'Enregistrer' : 'Publier pour les abonnés'}</button></div>`, () => {
+    $$('#v-themes [data-theme]').forEach(b => b.onclick = () => { $('#v-theme').value = b.dataset.theme; });
     $('#v-ok').onclick = async () => {
       const b = $('#v-ok'); b.disabled = true;
-      try { await api('rediffusions' + (r ? '/' + r.id + '/modifier' : ''), { lien: $('#v-lien').value, titre: $('#v-titre').value, date: $('#v-date').value, description: $('#v-desc').value }); $('#d').close(); await afficherRediffusions(); toast(r ? 'Modifications enregistrées' : 'Rediffusion publiée'); } catch (e) { erreurD(e); b.disabled = false; }
+      try { await api('rediffusions' + (r ? '/' + r.id + '/modifier' : ''), { lien: $('#v-lien').value, titre: $('#v-titre').value, date: $('#v-date').value, theme: $('#v-theme').value, description: $('#v-desc').value }); $('#d').close(); await afficherRediffusions(); toast(r ? 'Modifications enregistrées' : 'Rediffusion publiée'); } catch (e) { erreurD(e); b.disabled = false; }
     };
   });
 }
