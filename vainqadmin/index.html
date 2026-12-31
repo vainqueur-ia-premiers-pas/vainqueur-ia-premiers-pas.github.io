@@ -97,7 +97,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
       <label class="f"><span>Verrouillage de l'application</span>
         <select id="r-verrouillage"><option value="non">Non — période de transition : l'application reste ouverte, avec un rappel d'activation</option><option value="oui">Oui — l'application est fermée sans accès actif et payé</option></select></label>
       <label class="f"><span>Message d'envoi de l'accès — variables : {prenom} {lien} {code} {date}</span><textarea id="r-modele_acces"></textarea></label>
-      <label class="f"><span>Message de relance — variables : {prenom} {date} {montant} {numero_wave}</span><textarea id="r-modele_relance"></textarea></label>
+      <label class="f"><span>Mon message de relance (proposé en plus des messages prêts) — variables : {prenom} {date} {montant} {numero_wave}</span><textarea id="r-modele_relance"></textarea></label>
       <label class="f"><span>Message de remerciement après paiement — variables : {prenom} {montant} {date}</span><textarea id="r-modele_merci"></textarea></label>
       <div class="pied"><button class="btn" id="b-reglages">Enregistrer les réglages</button></div>
     </div>
@@ -137,7 +137,7 @@ async function api(chemin, corps, methode) {
 }
 function montrerConnexion() { JETON = null; try { sessionStorage.removeItem('via-adm'); } catch (e) { } $('#connexion').classList.remove('cache'); $('#app').classList.add('cache'); $('#b-sortie').classList.add('cache'); $('#b-export').classList.add('cache'); }
 async function charger() {
-  D = await api('tableau');
+  D = await api('tableau'); await chargerRelances();
   $('#connexion').classList.add('cache'); $('#app').classList.remove('cache'); $('#b-sortie').classList.remove('cache'); $('#b-export').classList.remove('cache');
   afficher();
 }
@@ -192,10 +192,11 @@ function filtrer(p) {
 }
 function afficherListe() {
   const L = D.partenaires.filter(filtrer);
+  if ($('#filtre').value === 'relancer') L.sort((a, b) => a.paye_jusquau - b.paye_jusquau); // le plus urgent d'abord
   $('#liste').innerHTML = L.length ? L.map(p => `<div class="carte" data-id="${p.id}">
-    <div class="l1"><span class="nom">${esc(p.prenom)} ${esc(p.nom)}</span><span class="tag e-${p.etat}">${ETATS[p.etat]}</span></div>
+    <div class="l1"><span class="nom">${esc(p.prenom)} ${esc(p.nom)}</span><span class="tag e-${p.etat}">${p.etat === 'bientot' ? 'Fin ' + quand(Math.max(0, joursRestants(p))) : ETATS[p.etat]}</span></div>
     <div class="det">${telAff(esc(p.tel))} · ${esc(PAYS[p.pays] || p.pays)}${p.manager ? ' · Manager : ' + esc(p.manager) : ''}${p.branche ? ' · ' + esc(p.branche) : ''}<br>
-    Payé jusqu'au <b>${dateFr(p.paye_jusquau)}</b> · ${p.appareil ? 'Téléphone lié le ' + dateFr(p.active_le) : (p.code_en_cours ? 'Code envoyé, pas encore activé' : 'Accès pas encore envoyé')}${p.derniere_utilisation ? ' · Vu le ' + dateFr(p.derniere_utilisation) : ''}</div>
+    Payé jusqu'au <b>${dateFr(p.paye_jusquau)}</b> · ${p.appareil ? 'Téléphone lié le ' + dateFr(p.active_le) : (p.code_en_cours ? 'Code envoyé, pas encore activé' : 'Accès pas encore envoyé')}${p.derniere_utilisation ? ' · Vu le ' + dateFr(p.derniere_utilisation) : ''}${RELANCE_LE[p.id] ? ' · 🔔 Relancé le ' + dateFr(RELANCE_LE[p.id]) : ''}</div>
     <div class="act">
       <button class="btn petit or" data-a="paiement">💰 Paiement Wave reçu</button>
       ${p.statut !== 'revoque' ? `<button class="btn petit wa" data-a="code">📲 ${p.appareil ? 'Nouveau téléphone' : 'Envoyer l\'accès'}</button>` : ''}
@@ -205,6 +206,50 @@ function afficherListe() {
   $$('#liste [data-a]').forEach(b => b.onclick = () => action(b.closest('.carte').dataset.id, b.dataset.a));
 }
 $('#recherche').oninput = afficherListe; $('#filtre').onchange = afficherListe;
+
+// ----- Relances WhatsApp : un message prêt selon le moment, envoyé à la main -----
+const JOUR = 864e5, minuit = t => new Date(t).setHours(0, 0, 0, 0);
+const joursRestants = p => Math.round((minuit(p.paye_jusquau) - minuit(Date.now())) / JOUR);
+const dateLongue = t => new Date(t).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');
+const quand = n => n === 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : 'dans ' + n + ' jours';
+const SANS_WAVE = ['GN', 'BE']; // moyen de paiement pas encore décidé pour ces pays
+const RELANCES = {
+  avant: ['Avant la fin', 'Bonjour {prenom} 👋\n\nVotre abonnement Vainqueur IA se termine {quand}, le {date}.\n\n{paiement}\n\nVous gardez ainsi votre accès sans interruption. Merci pour votre confiance ! 🏆'],
+  jour: ['Dernier jour', 'Bonjour {prenom} 👋\n\nVotre abonnement Vainqueur IA se termine aujourd\'hui.\n\n{paiement}\n\nUne question ? Répondez-moi ici, je vous aide avec plaisir.'],
+  grace: ['Délai de grâce', 'Bonjour {prenom} 👋\n\nVotre abonnement Vainqueur IA s\'est terminé le {date}. Vous avez jusqu\'au {date_limite} pour le renouveler.\n\n{paiement}\n\nSi vous avez déjà payé, dites-le-moi et je vérifie tout de suite.'],
+  expire: ['Abonnement expiré', 'Bonjour {prenom} 👋\n\nVotre abonnement Vainqueur IA s\'est terminé le {date}. Vous nous manquez !\n\n{paiement}\n\nSi quelque chose vous a gêné, dites-le-moi : votre avis nous aide à progresser.'],
+  non_paye: ['Pas encore payé', 'Bonjour {prenom} 👋\n\nVotre compte Vainqueur IA est prêt. Il ne manque que votre abonnement.\n\n{paiement}\n\nUne question ? Répondez-moi ici, je vous aide avec plaisir.']
+};
+const momentRelance = p => p.etat === 'non_paye' || !p.paye_jusquau ? 'non_paye' : p.etat === 'grace' ? 'grace' : p.etat === 'expire' ? 'expire' : joursRestants(p) <= 0 ? 'jour' : 'avant';
+function texteRelance(p, cle) {
+  const r = D.reglages, montant = nb(r.prix_mensuel) + ' ' + r.devise, wave = r.numero_wave || '[numéro Wave]', fin = p.paye_jusquau;
+  const v = {
+    prenom: p.prenom, montant, numero_wave: wave, date: fin ? dateLongue(fin) : '', quand: fin ? quand(Math.max(0, joursRestants(p))) : '',
+    date_limite: fin ? dateLongue(new Date(fin).setDate(new Date(fin).getDate() + (+r.delai_grace_jours || 0))) : '',
+    paiement: SANS_WAVE.includes(p.pays) ? 'Pour le renouveler, répondez à ce message : je vous indique comment payer depuis votre pays.' : 'Pour un mois de plus : ' + montant + ' par Wave au ' + wave + '. Envoyez-moi ensuite la capture du paiement.'
+  };
+  if (cle === 'non_paye') v.paiement = v.paiement.replace('Pour le renouveler, répondez', 'Pour l\'activer, répondez').replace('Pour un mois de plus', 'Pour un mois');
+  return (cle === 'perso' ? r.modele_relance : RELANCES[cle][1]).replace(/\{(\w+)\}/g, (x, k) => v[k] ?? x);
+}
+let RELANCE_LE = {};
+async function chargerRelances() { try { const m = {}; (await api('journal')).forEach(j => { if (j.type === 'relance' && j.partenaire_id) m[j.partenaire_id] = Math.max(m[j.partenaire_id] || 0, +new Date(j.t)); }); RELANCE_LE = m; } catch (e) { } }
+function fenetreRelance(p) {
+  const auto = momentRelance(p), choix = [auto];
+  ouvrir(`<h3>Relancer ${esc(p.prenom)} ${esc(p.nom)}</h3>
+    ${RELANCE_LE[p.id] ? '<div class="alerte">Déjà relancé le <b>' + dateFr(RELANCE_LE[p.id]) + '</b>.</div>' : ''}
+    ${SANS_WAVE.includes(p.pays) ? '<div class="alerte">' + esc(PAYS[p.pays]) + ' : pas encore de moyen de paiement défini. Le message invite à vous répondre.</div>' : (D.reglages.numero_wave ? '' : '<div class="alerte">Ajoutez d\'abord votre numéro Wave dans <b>Réglages</b>.</div>')}
+    <label class="f"><span>Message</span><select id="w-modele">${choix.map(k => `<option value="${k}">${RELANCES[k][0]}</option>`).join('')}${D.reglages.modele_relance ? '<option value="perso">Mon message (Réglages)</option>' : ''}</select></label>
+    <label class="f"><span>Vous pouvez le modifier avant l'envoi</span><textarea id="w-texte" style="min-height:min(360px,48vh)"></textarea></label>
+    <div class="pied"><button class="btn gris" data-fermer>Fermer</button><button class="btn gris" id="w-copier">Copier</button><a class="btn wa" id="w-ouvrir" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>`, () => {
+    const lien = () => { $('#w-ouvrir').href = 'https://wa.me/' + String(p.tel).replace(/\D/g, '') + '?text=' + encodeURIComponent($('#w-texte').value); };
+    const remplir = () => { $('#w-texte').value = texteRelance(p, $('#w-modele').value); lien(); };
+    let note = false;
+    const noter = () => { if (note) return; note = true; api('partenaires/' + p.id + '/relance', {}).then(() => { RELANCE_LE[p.id] = Date.now(); afficherListe(); }).catch(e => { note = false; toast('Relance non notée dans le journal : ' + e.message); }); };
+    $('#w-modele').onchange = remplir; $('#w-texte').oninput = lien; $('#w-ouvrir').onclick = noter;
+    $('#w-copier').onclick = () => navigator.clipboard.writeText($('#w-texte').value).then(() => { toast('Message copié'); noter(); }).catch(() => toast('Copie impossible : sélectionnez le texte'));
+    remplir();
+  });
+}
 
 // ----- Fenêtres -----
 function ouvrir(html, apres) { $('#d-in').innerHTML = html; $('#d').showModal(); $$('#d [data-fermer]').forEach(b => b.onclick = () => $('#d').close()); if (apres) apres(); }
@@ -265,7 +310,7 @@ async function action(id, a) {
       const r = await api('partenaires/' + id + '/code', {}); await charger();
       return fenetreWhatsApp('Accès de ' + p.prenom, r.message, 'Code personnel, utilisable une seule fois, avec le numéro ' + telAff(p.tel) + '.');
     }
-    if (a === 'relance') { const r = await api('partenaires/' + id + '/relance', {}); return fenetreWhatsApp('Relance de ' + p.prenom, r); }
+    if (a === 'relance') return fenetreRelance(p);
     if (a === 'plus') {
       const pays = await api('partenaires/' + id + '/paiements');
       return ouvrir(`<h3>${esc(p.prenom)} ${esc(p.nom)}</h3>
