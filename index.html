@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 body.t2{--fs:22px}body.t3{--fs:25px}
-main{max-width:680px;margin:0 auto;padding:12px 14px 110px}
+main{max-width:680px;margin:0 auto;padding:12px 14px 180px}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--g);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .top .tt{flex:1;min-width:0}.top .t1{font-weight:800;font-size:1em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .t2{font-size:.68em;color:var(--o2);letter-spacing:.5px}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border-radius:14px;color:#fff;text-decoration:none;font-size:1.05em;font-weight:700;border:2px solid rgba(255,255,255,.35);padding:0 8px;background:transparent}
@@ -51,7 +51,7 @@ textarea{line-height:1.45}textarea.out{background:#FBF8EE}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-decoration:none;color:var(--g);font-weight:700;font-size:min(.72em,3.6vw);white-space:nowrap;line-height:1.2;text-align:center}
 .nav a .e{font-size:1.5em;line-height:1.1}.nav a.on{background:#F1EAD2}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#132A1C;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
+.toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#132A1C;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
 table.t{width:100%;border-collapse:collapse;font-size:.85em}table.t td,table.t th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}table.t th{background:#F1EAD2}
 .chk{display:flex;align-items:center;gap:12px;padding:10px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 8px;background:#fff;min-height:56px}
 .chk input{width:30px;height:30px;min-height:0;flex:none}
@@ -73,7 +73,9 @@ a{color:#0B5D3B}
 .mbox h3{margin:0 0 8px;color:var(--g)}
 .btn.ecoute{background:#B3261E;color:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.75}}
-.nav a.mic{background:var(--o2);color:#3A2A00;border-radius:16px 16px 0 0}
+.nav a.mic{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:80px;height:80px;min-height:0;flex:none;box-sizing:border-box;background:var(--o2);color:#3A2A00;border:4px solid #fff;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.32);font-size:14px;font-weight:800}
+.nav a.mic .e{font-size:28px}
+@media (pointer:coarse){body:has(textarea:focus,input:not([type=checkbox]):focus) .nav a.mic{display:none}}
 .btn[disabled]{opacity:.7}
 </style>
 <style>
@@ -2236,7 +2238,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
 
   // ---------- Navigation ----------
   function nav(r) {
-    var items = [['#/', '🏠', 'Accueil'], ['#/agents', '🗂️', 'Assistants'], ['voix', '🎤', 'Parler'], ['#/grille', '🧮', 'Calcul'], ['#/rediffusions', '🎓', 'Replay<br>Formation'], ['#/reglages', '⚙️', 'Aide']];
+    var items = [['#/', '🏠', 'Accueil'], ['#/agents', '🗂️', 'Assistants'], ['voix', '🎤', 'Parler'], ['#/grille', '🧮', 'Calcul<br>de Prix'], ['#/rediffusions', '🎓', 'Replay<br>Formation'], ['#/reglages', '⚙️', 'Aide']];
     if (r === '#/bienvenue') return '';
     return '<nav class="nav">' + items.map(function (i) { return i[0] === 'voix' ? '<a href="#" id="nav-voix" class="mic" aria-label="Parler"><span class="e">🎤</span>Parler</a>' : '<a href="' + i[0] + '" class="' + (r === i[0] || (i[0] === '#/rediffusions' && r.indexOf('#/rediffusion/') === 0) ? 'on' : '') + '"><span class="e">' + i[1] + '</span>' + i[2] + '</a>'; }).join('') + '</nav>';
   }
