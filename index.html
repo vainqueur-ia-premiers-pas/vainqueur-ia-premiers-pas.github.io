@@ -137,9 +137,12 @@ html.via-fete-on .top::after,html.via-fete-on #via-acces header::after{content:"
 .lv-v{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.lv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lv-b{margin-top:10px}#lv.sans .lv-b{display:none}.lv-t{display:flex;align-items:center;gap:10px;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--mu)}.lv-t input{flex:1;min-width:0;height:44px;accent-color:var(--g);padding:0;border:0;background:transparent}
 .lv-l{display:flex;gap:8px;margin-top:8px}.lv-l button{flex:1;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:2px solid var(--g);background:#fff;color:var(--g);font:inherit;font-weight:800;line-height:1.15;cursor:pointer;padding:4px}.lv-l small{font-size:max(12px,.62em);font-weight:700}.lv-l .gros{flex:1.6;background:var(--g);color:#fff;font-size:1.15em}
-#lv:fullscreen{background:#000;display:flex;flex-direction:column}#lv:-webkit-full-screen{background:#000;display:flex;flex-direction:column}#lv.plein{background:#000;display:flex;flex-direction:column}#lv.plein:not(:fullscreen){position:fixed;inset:0;z-index:10050}
-#lv.plein .lv-v{flex:1;aspect-ratio:auto;border-radius:0;min-height:200px}#lv.plein .lv-b{display:grid;grid-template-columns:1fr;margin:0;padding:6px 12px calc(8px + env(safe-area-inset-bottom));background:var(--g)}#lv.plein .lv-t{color:#fff}#lv.plein .lv-t input{accent-color:#e9c558}#lv.plein .lv-l .gros{background:#e9c558;border-color:#e9c558;color:#0d3b28}
-@media (orientation:landscape){#lv.plein .lv-b{grid-template-columns:1fr 1fr;column-gap:10px}#lv.plein .lv-t{grid-column:1/-1}#lv.plein .lv-t input{height:28px}#lv.plein .lv-l{margin-top:2px}#lv.plein .lv-l button{min-height:46px}}
+#lv.plein{background:#000;overflow:hidden}#lv.plein:not(:fullscreen){position:fixed;inset:0;z-index:10050}
+#lv.plein .lv-i{position:absolute;inset:0;display:flex;flex-direction:column;background:#0d3b28}#lv.plein .lv-v{flex:1;aspect-ratio:auto;border-radius:0;min-height:200px}
+#lv.plein .lv-b{display:flex;align-items:center;gap:8px;margin:0;padding:4px max(10px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}#lv.plein.sans .lv-b{display:none}
+#lv.plein .lv-t{order:2;flex:1;min-width:0;color:#fff}#lv.plein .lv-t input{accent-color:#e9c558;height:44px}#lv.plein .lv-l{order:1;margin:0;gap:6px}#lv.plein .lv-l:last-child{order:3}
+#lv.plein .lv-l button{flex:none;width:52px;min-height:46px;padding:2px;font-size:1em}#lv.plein .lv-l small{display:none}#lv.plein .lv-l .gros{width:64px;background:#e9c558;border-color:#e9c558;color:#0d3b28}
+@media (orientation:portrait) and (pointer:coarse){#lv.plein.tourne .lv-i{inset:auto;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#lv.plein.tourne .lv-b{padding:4px max(10px,env(safe-area-inset-bottom)) 4px max(10px,env(safe-area-inset-top))}}
 body:has(#rd iframe) #via-neige{display:none}body:has(#lv) .nav a.mic{display:none} /* rien devant le lecteur vidéo */
 </style>
 <script>
@@ -2314,10 +2317,10 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function chargerRediffusion(id) {
     lireRediffusions('/api/rediffusions/' + id, function (r) {
       if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(r.lecteur)) return '<p class="info">Vidéo momentanément indisponible.</p>';
-      return '<div id="lv"><div class="lv-v"><iframe id="lv-f" src="' + esc(r.lecteur) + '&amp;autoplay=1&amp;controls=0&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;origin=' + encodeURIComponent(location.origin) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      return '<div id="lv"><div class="lv-i"><div class="lv-v"><iframe id="lv-f" src="' + esc(r.lecteur) + '&amp;autoplay=1&amp;controls=0&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;origin=' + encodeURIComponent(location.origin) + '" title="' + esc(r.titre) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
         '<div class="lv-b" role="group" aria-label="Commandes de la vidéo"><div class="lv-t"><span id="lv-a">0:00</span><input type="range" id="lv-p" min="0" max="1000" value="0" aria-label="Position dans la vidéo"><span id="lv-d">0:00</span></div>' +
         '<div class="lv-l"><button data-lv="recule" aria-label="Reculer de 10 secondes">⏪<small>10 s</small></button><button data-lv="lecture" class="gros" id="lv-j"><span>▶</span><small>Lecture</small></button><button data-lv="avance" aria-label="Avancer de 10 secondes">⏩<small>10 s</small></button></div>' +
-        '<div class="lv-l"><button data-lv="vitesse" id="lv-r">1×<small>Vitesse</small></button><button data-lv="son" id="lv-s"><span>🔊</span><small>Son</small></button><button data-lv="plein" id="lv-g"><span>⛶</span><small>Plein écran</small></button></div></div></div>' +
+        '<div class="lv-l"><button data-lv="vitesse" id="lv-r">1×<small>Vitesse</small></button><button data-lv="son" id="lv-s"><span>🔊</span><small>Son</small></button><button data-lv="plein" id="lv-g"><span>⛶</span><small>Plein écran</small></button></div></div></div></div>' +
         '<h2 class="q">' + esc(r.titre) + '</h2><p class="small">' + esc(dateLongue(r.date)) + '</p>' + (r.description ? '<p style="white-space:pre-line">' + esc(r.description) + '</p>' : '');
     }, brancherLecteur);
   }
@@ -2353,7 +2356,12 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       if (!f) return etatPlein(true); // iPhone : la vidéo remplit la page
       var p = f.call(zone); if (p && p.catch) p.catch(function () { etatPlein(true); });
     }
-    function etatPlein(oui) { zone.classList.toggle('plein', oui); bouton('#lv-g', oui ? '✕' : '⛶', oui ? 'Réduire' : 'Plein écran'); }
+    // Android tourne l'écran ; l'iPhone ne le permet pas aux sites : on tourne alors la vidéo elle-même.
+    function paysage() {
+      function tourner() { if (zone.classList.contains('plein')) zone.classList.add('tourne'); }
+      try { var p = screen.orientation.lock('landscape'); if (p && p.catch) p.catch(tourner); } catch (e) { tourner(); }
+    }
+    function etatPlein(oui) { if (oui && !zone.classList.contains('plein')) setTimeout(paysage, 0); if (!oui) zone.classList.remove('tourne'); zone.classList.toggle('plein', oui); bouton('#lv-g', oui ? '✕' : '⛶', oui ? 'Réduire' : 'Plein écran'); }
     zone.onfullscreenchange = zone.onwebkitfullscreenchange = function () { etatPlein(!!(document.fullscreenElement || document.webkitFullscreenElement)); };
     $$('[data-lv]').forEach(function (b) {
       b.onclick = function () {
