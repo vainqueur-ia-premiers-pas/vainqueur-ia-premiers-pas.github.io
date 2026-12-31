@@ -117,11 +117,13 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ETATS = { actif: 'Actif', bientot: 'Fin dans moins de 7 jours', grace: 'Délai de grâce', expire: 'Expiré', non_paye: 'Non payé', a_activer: 'Payé, à activer', suspendu: 'Suspendu', revoque: 'Révoqué' };
-const PAYS = { CI: 'Côte d\'Ivoire', GN: 'Guinée', CD: 'RD Congo', CG: 'Congo' };
+const PAYS = { CI: 'Côte d\'Ivoire', GN: 'Guinée', CD: 'RD Congo', CG: 'Congo', BE: 'Belgique' };
+// Mobile belge : 0470 12 34 56, 470 12 34 56, +32 470… ou 0032 470… donne +32470123456 (null si le numéro n'est pas bon)
+const telBelge = t => { const d = String(t || '').replace(/\D/g, '').replace(/^00/, '').replace(/^32/, '').replace(/^0/, ''); return /^4\d{8}$/.test(d) ? '+32' + d : null; };
 let D = null, VUE = 'tableau';
 const dateFr = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 const nb = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const telAff = t => { t = String(t); let m = t.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+225 ' + m.slice(1).join(' '); m = t.match(/^\+(24[23])(\d{2})(\d{3})(\d{4})$/); if (m) return '+' + m[1] + ' ' + m.slice(2).join(' '); m = t.match(/^\+224(\d{3})(\d{2})(\d{2})(\d{2})$/); if (m) return '+224 ' + m.slice(1).join(' '); return t; };
+const telAff = t => { t = String(t); let m = t.match(/^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+225 ' + m.slice(1).join(' '); m = t.match(/^\+(24[23])(\d{2})(\d{3})(\d{4})$/); if (m) return '+' + m[1] + ' ' + m.slice(2).join(' '); m = t.match(/^\+224(\d{3})(\d{2})(\d{2})(\d{2})$/); if (m) return '+224 ' + m.slice(1).join(' '); m = t.match(/^\+32(4\d{2})(\d{2})(\d{2})(\d{2})$/); if (m) return '+32 ' + m.slice(1).join(' '); return t; };
 function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3500); }
 const API = (window.API_ADMIN || '').replace(/\/$/, '');
 let JETON = null; try { JETON = sessionStorage.getItem('via-adm'); } catch (e) { }
@@ -225,16 +227,18 @@ function brancherMois() { const m = $('#p-mois'); if (m) m.onchange = () => { $(
 $('#b-nouveau').onclick = () => ouvrir(`<h3>Nouveau partenaire</h3>
   <div class="row"><label class="f"><span>Prénom</span><input id="n-prenom"></label><label class="f"><span>Nom</span><input id="n-nom"></label></div>
   <div class="row"><label class="f"><span>Numéro WhatsApp</span><input id="n-tel" inputmode="tel" placeholder="07 09 69 19 19"></label>
-  <label class="f"><span>Pays</span><select id="n-pays"><option value="CI">Côte d'Ivoire (+225)</option><option value="GN">Guinée (+224)</option><option value="CD">RD Congo (+243)</option><option value="CG">Congo (+242)</option></select></label></div>
+  <label class="f"><span>Pays</span><select id="n-pays"><option value="CI">Côte d'Ivoire (+225)</option><option value="GN">Guinée (+224)</option><option value="CD">RD Congo (+243)</option><option value="CG">Congo (+242)</option><option value="BE">Belgique (+32)</option></select></label></div>
   <div class="row"><label class="f"><span>Manager</span><input id="n-manager"></label><label class="f"><span>Branche</span><input id="n-branche"></label><label class="f"><span>N° FBO (facultatif)</span><input id="n-fbo"></label></div>
   <label class="f" style="display:flex;gap:8px;align-items:center"><input id="n-paye" type="checkbox" style="width:auto;min-height:auto" checked> <b>Le paiement Wave est déjà reçu</b></label>
   <div id="n-pay">${formPaiement()}</div>
   <div class="erreur"></div>
   <div class="pied"><button class="btn gris" data-fermer>Annuler</button><button class="btn" id="n-ok">Enregistrer et préparer l'accès</button></div>`, () => {
+  $('#n-pays').onchange = () => { $('#n-tel').placeholder = $('#n-pays').value === 'BE' ? '0470 12 34 56' : '07 09 69 19 19'; };
   brancherMois(); $('#n-paye').onchange = () => $('#n-pay').classList.toggle('cache', !$('#n-paye').checked);
   $('#n-ok').onclick = async () => {
     try {
       const x = { prenom: $('#n-prenom').value.trim(), nom: $('#n-nom').value.trim(), tel: $('#n-tel').value, pays: $('#n-pays').value, manager: $('#n-manager').value.trim(), branche: $('#n-branche').value.trim(), fbo: $('#n-fbo').value.trim() };
+      if (x.pays === 'BE') { x.tel = telBelge(x.tel); if (!x.tel) throw new Error('Numéro belge invalide (ex. 0470 12 34 56)'); }
       if ($('#n-paye').checked) x.paiement = lirePaiement();
       const r = await api('partenaires', x); await charger();
       fenetreWhatsApp('Accès prêt pour ' + r.partenaire.prenom, r.message, x.paiement ? 'Le partenaire est enregistré. Envoyez-lui maintenant son accès personnel :' : '⚠️ Aucun paiement enregistré : il pourra activer son accès, mais l\'application lui demandera de payer. Vous pouvez attendre son paiement Wave avant d\'envoyer ce message.');
@@ -278,7 +282,7 @@ async function action(id, a) {
           ${pays.some(y => !y.annule) ? '<button class="btn rouge" id="m-annul">Annuler le dernier paiement</button>' : ''}
           <button class="btn gris" data-fermer>Fermer</button><button class="btn" id="m-ok">Enregistrer</button></div>`, () => {
         const go = async (ch, corps, ok) => { try { await api(ch, corps || {}); await charger(); $('#d').close(); toast(ok); } catch (e) { erreurD(e); } };
-        $('#m-ok').onclick = () => go('partenaires/' + id + '/modifier', { prenom: $('#m-prenom').value.trim(), nom: $('#m-nom').value.trim(), tel: $('#m-tel').value, manager: $('#m-manager').value.trim(), branche: $('#m-branche').value.trim(), notes: $('#m-notes').value.trim() }, 'Modifications enregistrées');
+        $('#m-ok').onclick = () => go('partenaires/' + id + '/modifier', { prenom: $('#m-prenom').value.trim(), nom: $('#m-nom').value.trim(), tel: (p.pays === 'BE' && telBelge($('#m-tel').value)) || $('#m-tel').value, manager: $('#m-manager').value.trim(), branche: $('#m-branche').value.trim(), notes: $('#m-notes').value.trim() }, 'Modifications enregistrées');
         const s = $('#m-susp'); if (s) s.onclick = () => confirm('Suspendre l\'accès de ' + p.prenom + ' ? Il pourra être réactivé.') && go('partenaires/' + id + '/suspendre', {}, 'Accès suspendu');
         const ra = $('#m-reac'); if (ra) ra.onclick = () => go('partenaires/' + id + '/reactiver', {}, 'Accès réactivé');
         const rv = $('#m-rev'); if (rv) rv.onclick = () => confirm('Révoquer définitivement l\'accès de ' + p.prenom + ' ? Son téléphone sera coupé tout de suite.') && go('partenaires/' + id + '/revoquer', {}, 'Accès révoqué');

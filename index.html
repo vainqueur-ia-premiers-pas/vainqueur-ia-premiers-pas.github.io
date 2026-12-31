@@ -1591,7 +1591,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   function activite() { return S.profil.activite || 'les produits de bien-être à l\'aloe vera'; }
 
   // ---------- Téléphone et WhatsApp ----------
-  var PAYS = { '225': { nom: "Côte d'Ivoire", chiffres: 10 }, '224': { nom: 'Guinée', chiffres: 9 }, '243': { nom: 'RD Congo', chiffres: 9, zero: true }, '242': { nom: 'Congo', chiffres: 9 }, '229': { nom: 'Bénin', chiffres: 10 }, '228': { nom: 'Togo', chiffres: 8 }, '221': { nom: 'Sénégal', chiffres: 9 }, '226': { nom: 'Burkina Faso', chiffres: 8 }, '223': { nom: 'Mali', chiffres: 8 }, '237': { nom: 'Cameroun', chiffres: 9 }, '241': { nom: 'Gabon', chiffres: 0 }, '33': { nom: 'France', chiffres: 9 } };
+  var PAYS = { '225': { nom: "Côte d'Ivoire", chiffres: 10 }, '224': { nom: 'Guinée', chiffres: 9 }, '243': { nom: 'RD Congo', chiffres: 9, zero: true }, '242': { nom: 'Congo', chiffres: 9 }, '229': { nom: 'Bénin', chiffres: 10 }, '228': { nom: 'Togo', chiffres: 8 }, '221': { nom: 'Sénégal', chiffres: 9 }, '226': { nom: 'Burkina Faso', chiffres: 8 }, '223': { nom: 'Mali', chiffres: 8 }, '237': { nom: 'Cameroun', chiffres: 9 }, '241': { nom: 'Gabon', chiffres: 0 }, '33': { nom: 'France', chiffres: 9 }, '32': { nom: 'Belgique', chiffres: 9, zero: true } };
   function numeroIntl(pays, tel) {
     var d = String(tel || '').replace(/\D/g, '');
     if (!d) return { ok: false, vide: true };
@@ -1605,7 +1605,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
   function lienWa(intl, msg) { return 'https://wa.me/' + (intl || '') + (msg ? '?text=' + encodeURIComponent(msg) : ''); }
   function monNumero() { return numeroIntl(S.profil.pays, S.profil.tel); }
-  function monTelLisible() { var r = monNumero(); if (!r.ok) return '[votre numéro WhatsApp]'; var d = r.local, g = S.profil.pays === '243' ? d.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3') : S.profil.pays === '242' ? d.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3') : d.replace(/(\d{2})(?=\d)/g, '$1 '); return '+' + S.profil.pays + ' ' + g; }
+  function monTelLisible() { var r = monNumero(); if (!r.ok) return '[votre numéro WhatsApp]'; var d = r.local, g = S.profil.pays === '243' ? d.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3') : S.profil.pays === '242' ? d.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3') : S.profil.pays === '32' ? d.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4') : d.replace(/(\d{2})(?=\d)/g, '$1 '); return '+' + S.profil.pays + ' ' + g; }
 
   // ---------- QR code ----------
   function qrCanvas(text, taille) {
@@ -3089,16 +3089,18 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     var e = ecran('<section class="c"><h2 style="margin-top:0;color:#0B3A26">Connexion abonné</h2>' +
       '<p class="p">Bienvenue sur <b>Vainqueur IA — Premiers pas</b>. Pour vous connecter la première fois sur ce téléphone, saisissez le code personnel reçu sur WhatsApp et votre numéro. Ensuite, l\'application vous reconnaîtra toute seule.</p>' +
       '<label for="va-code">Mon code d\'accès</label><input id="va-code" autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX-XXXXX" value="' + esc(codeLien) + '">' +
-      '<label for="va-pays">Pays de mon numéro</label><select id="va-pays"><option value="225">Côte d\'Ivoire (+225)</option><option value="224">Guinée (+224)</option><option value="243">RD Congo (+243)</option><option value="242">Congo (+242)</option></select>' +
+      '<label for="va-pays">Pays de mon numéro</label><select id="va-pays"><option value="225">Côte d\'Ivoire (+225)</option><option value="224">Guinée (+224)</option><option value="243">RD Congo (+243)</option><option value="242">Congo (+242)</option><option value="32">Belgique (+32)</option></select>' +
       '<label for="va-tel">Mon numéro WhatsApp</label><input id="va-tel" inputmode="tel" placeholder="07 09 69 19 19">' +
       '<button class="b" id="va-go">Me connecter</button><div id="va-m"></div>' + (message ? '<div class="m err">' + esc(message) + '</div>' : '') + '</section>' +
       (bloquant() ? '' : '<button class="b g" id="va-plus-tard">Continuer sans me connecter (période de transition)</button>') +
       (CFG.numero_support ? '<a class="b wa" href="' + esc(waLien(CFG.numero_support, 'Bonjour, je souhaite m\'abonner à Vainqueur IA — Premiers pas. Comment payer par Wave ?')) + '" target="_blank" rel="noopener">Pas encore abonné ? M\'abonner (' + nb(CFG.prix_mensuel || 5000) + ' ' + esc(CFG.devise || 'FCFA') + ' par mois)</a>' : ''));
     e.querySelector('#va-pays').value = paysDef;
+    e.querySelector('#va-pays').onchange = function () { e.querySelector('#va-tel').placeholder = this.value === '32' ? '0470 12 34 56' : '07 09 69 19 19'; };
     var pt = e.querySelector('#va-plus-tard'); if (pt) pt.onclick = function () { fermerEcran(); bandeauActivation(); };
     e.querySelector('#va-go').onclick = function () {
       var btn = this, m = e.querySelector('#va-m'), code = e.querySelector('#va-code').value, tel = e.querySelector('#va-tel').value.replace(/[^\d+]/g, ''), ind = e.querySelector('#va-pays').value, telSaisi = e.querySelector('#va-tel').value.trim();
       if (!code.trim() || tel.length < 8) { m.className = 'm err'; m.textContent = 'Saisissez votre code et votre numéro WhatsApp.'; return; }
+      if (ind === '32') tel = '+32' + tel.replace(/\D/g, '').replace(/^00/, '').replace(/^32/, '').replace(/^0/, '');
       if (tel.charAt(0) !== '+') { if (ind === '243') tel = tel.replace(/^0/, ''); tel = '+' + ind + tel; }
       btn.disabled = true; btn.textContent = 'Connexion…';
       crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']).then(function (kp) {
