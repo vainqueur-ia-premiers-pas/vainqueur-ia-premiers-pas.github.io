@@ -2262,20 +2262,30 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     return header('🎓 Replay Formation', 'Nos formations du mercredi', '#/') + '<main><p class="small">Touchez une formation pour la revoir. Ces vidéos sont réservées aux abonnés : merci de ne pas les partager.</p><div id="rd" aria-live="polite"><p class="small">Chargement…</p></div></main>';
   }
   function vRediffusion() { return header('🎓 Replay Formation', 'Nos formations du mercredi', '#/rediffusions') + '<main><div id="rd" aria-live="polite"><p class="small">Chargement…</p></div></main>'; }
-  function lireRediffusions(chemin, afficher) {
+  function lireRediffusions(chemin, afficher, brancher) {
     var ici = location.hash, acces = window.__VIA_ACCES;
     function montrer(html) { var z = $('#rd'); if (z && location.hash === ici) z.innerHTML = html; }
-    if (!acces || !acces.lire) { if (document.readyState !== 'complete') window.addEventListener('load', function () { if (location.hash === ici) lireRediffusions(chemin, afficher); }, { once: true }); else montrer('<p class="info">Les rediffusions ne sont pas disponibles sur ce navigateur.</p>'); return; }
-    acces.lire(chemin).then(function (j) { montrer(afficher(j)); }).catch(function (e) {
+    if (!acces || !acces.lire) { if (document.readyState !== 'complete') window.addEventListener('load', function () { if (location.hash === ici) lireRediffusions(chemin, afficher, brancher); }, { once: true }); else montrer('<p class="info">Les rediffusions ne sont pas disponibles sur ce navigateur.</p>'); return; }
+    acces.lire(chemin).then(function (j) { montrer(afficher(j)); if (brancher && location.hash === ici) brancher(); }).catch(function (e) {
       montrer('<section class="card"><p>' + esc(e.message) + '</p><button class="btn sec" id="rd-re">Réessayer</button></section>');
       var b = $('#rd-re'); if (b) b.onclick = route;
     });
   }
+  function sansAccent(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function filtrerRediffusions() {
+    var q = $('#rd-q'); if (!q) return;
+    q.oninput = function () {
+      var mots = sansAccent(q.value).split(/\s+/).filter(Boolean), n = 0;
+      $$('#rd .lst a').forEach(function (a) { var ok = mots.every(function (m) { return a.dataset.t.indexOf(m) >= 0; }); a.style.display = ok ? '' : 'none'; if (ok) n++; });
+      $('#rd-vide').style.display = n ? 'none' : '';
+    };
+  }
   function chargerRediffusions() {
     lireRediffusions('/api/rediffusions', function (j) {
       if (!j.rediffusions.length) return '<section class="card"><p style="margin:0">La première rediffusion arrive bientôt.</p></section>';
-      return '<div class="lst">' + j.rediffusions.map(function (r) { return '<a href="#/rediffusion/' + esc(r.id) + '"><span class="n">▶️</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
-    });
+      return '<label class="f"><span>🔎 Rechercher une formation</span><input id="rd-q" type="search" autocomplete="off" placeholder="Ex. relance, produits, décembre"></label><p class="info" id="rd-vide" style="display:none">Aucune formation trouvée. Essayez un autre mot.</p>' +
+        '<div class="lst">' + j.rediffusions.map(function (r) { return '<a data-t="' + esc(sansAccent(r.titre + ' ' + r.description + ' ' + dateLongue(r.date))) + '" href="#/rediffusion/' + esc(r.id) + '"><span class="n">▶️</span><div><b>' + esc(r.titre) + '</b><span>' + esc(dateLongue(r.date)) + '</span></div></a>'; }).join('') + '</div>';
+    }, filtrerRediffusions);
   }
   function chargerRediffusion(id) {
     lireRediffusions('/api/rediffusions/' + id, function (r) {
